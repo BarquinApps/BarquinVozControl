@@ -1,0 +1,21 @@
+# Dependencies & Build
+node_modules/
+dist/
+.tools/
+*.local
+*.tsbuildinfo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Binarios pesados: se alojan en GitHub Releases (límite 25 MB/archivo en Cloudflare Pages)
+public/downloads/*.zip
+public/downloads/*.apk

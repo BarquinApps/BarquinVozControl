@@ -1,0 +1,456 @@
+import React, { useState } from 'react';
+import {
+  Check,
+  Copy,
+  Download,
+  ExternalLink,
+  HardDrive,
+  Info,
+  Monitor,
+  Puzzle,
+  ShieldAlert,
+  ShieldCheck,
+  Smartphone,
+  X,
+} from 'lucide-react';
+import {
+  DOWNLOAD_SOURCE,
+  RELEASES,
+  getDownloadUrl,
+  type ReleaseAsset,
+} from '../config/releases';
+import type { Lang } from '../data/commands';
+import type { Translations } from '../data/translations';
+
+interface DownloadCenterProps {
+  lang: Lang;
+  t: Translations;
+}
+
+export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
+  const [copiedSha, setCopiedSha] = useState<'windows' | 'android' | null>(null);
+  const [extModalOpen, setExtModalOpen] = useState(false);
+  const [selectedBrowser, setSelectedBrowser] = useState<'opera' | 'chrome' | 'edge' | 'firefox'>(
+    'opera'
+  );
+
+  const winRelease = RELEASES.windows;
+  const andRelease = RELEASES.android;
+
+  const handleCopySha = (asset: ReleaseAsset) => {
+    navigator.clipboard?.writeText(asset.sha256).catch(() => {});
+    setCopiedSha(asset.id);
+    window.setTimeout(() => setCopiedSha((prev) => (prev === asset.id ? null : prev)), 2200);
+  };
+
+  const activeBrowserInfo =
+    t.downloads.extModal.browsers.find((b) => b.id === selectedBrowser) ??
+    t.downloads.extModal.browsers[0];
+
+  return (
+    <section id="descargar" className="relative py-20 sm:py-24">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/40 to-transparent" />
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#38BDF8]">
+              {t.downloads.eyebrow}
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              {t.downloads.title}
+            </h2>
+            <p className="mt-3 text-base text-slate-400">{t.downloads.subtitle}</p>
+          </div>
+
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#22C55E]/35 bg-[#22C55E]/10 px-3.5 py-1.5 font-mono text-xs font-medium text-[#22C55E]">
+            <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
+            {DOWNLOAD_SOURCE === 'local'
+              ? t.downloads.sourceLocalBadge
+              : t.downloads.sourceRemoteBadge}
+          </span>
+        </div>
+
+        {/* Two Main Download Cards */}
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* WINDOWS 11 CARD */}
+          <div
+            id="descargar-windows"
+            className="glass-card relative flex flex-col justify-between overflow-hidden rounded-3xl border-[#2563EB]/40 p-6 shadow-xl shadow-black/30 sm:p-8"
+          >
+            <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[#2563EB]/20 blur-3xl" />
+
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#2563EB]/20 px-3 py-1 font-mono text-xs font-semibold text-[#38BDF8]">
+                  <Monitor className="h-3.5 w-3.5" />
+                  {t.downloads.winCard.badge}
+                </span>
+                <span className="rounded-lg bg-[#22C55E]/15 px-2.5 py-1 font-mono text-xs font-bold text-[#22C55E]">
+                  {winRelease.version}
+                </span>
+              </div>
+
+              <h3 className="mt-4 font-display text-2xl font-extrabold text-white">
+                {t.downloads.winCard.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                {t.downloads.winCard.desc}
+              </p>
+
+              {/* Metadata Grid */}
+              <div className="mt-5 grid grid-cols-3 gap-2.5 rounded-xl border border-[#334155] bg-[#0F172A]/80 p-3.5 font-mono text-xs">
+                <div>
+                  <span className="block text-[10px] uppercase text-slate-400">
+                    {t.downloads.versionLabel}
+                  </span>
+                  <span className="mt-0.5 block font-semibold text-white">
+                    {winRelease.version}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[10px] uppercase text-slate-400">
+                    {t.downloads.sizeLabel}
+                  </span>
+                  <span className="mt-0.5 block font-semibold text-[#38BDF8]">
+                    {winRelease.size[lang]}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[10px] uppercase text-slate-400">
+                    {t.downloads.dateLabel}
+                  </span>
+                  <span className="mt-0.5 block font-semibold text-slate-200">
+                    {winRelease.releaseDate[lang]}
+                  </span>
+                </div>
+              </div>
+
+              <p className="mt-3 flex items-start gap-2 text-xs text-slate-400">
+                <HardDrive className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
+                <span>
+                  <strong className="text-slate-200">{t.downloads.reqLabel}:</strong>{' '}
+                  {winRelease.requirements[lang]}
+                </span>
+              </p>
+
+              {/* Primary + Secondary Action Buttons */}
+              <div className="mt-6 space-y-3">
+                <a
+                  href={getDownloadUrl(winRelease)}
+                  download={winRelease.fileName}
+                  className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#2563EB] px-6 py-4 text-base font-bold text-white shadow-[0_0_28px_rgba(37,99,235,0.45)] transition-all hover:bg-blue-500 hover:shadow-[0_0_32px_rgba(56,189,248,0.5)] active:scale-[0.99]"
+                >
+                  <Download className="h-5 w-5" />
+                  <span>{t.downloads.winCard.downloadBtn}</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => setExtModalOpen(true)}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#334155] bg-[#0F172A]/85 px-4 py-3 text-xs font-semibold text-slate-200 transition-all hover:border-[#38BDF8]/60 hover:text-white sm:text-sm"
+                >
+                  <Puzzle className="h-4 w-4 text-[#38BDF8]" />
+                  <span>{t.downloads.winCard.extBtn}</span>
+                </button>
+              </div>
+
+              {/* SHA-256 Box */}
+              <div className="mt-4 rounded-xl border border-[#334155]/90 bg-[#0B1222]/90 p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-slate-400">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#22C55E]" />
+                    {t.downloads.shaLabel} · {winRelease.fileName}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleCopySha(winRelease)}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#334155] bg-[#1E293B] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-200 transition-colors hover:border-[#38BDF8] hover:text-white"
+                  >
+                    {copiedSha === 'windows' ? (
+                      <>
+                        <Check className="h-3 w-3 text-[#22C55E]" />
+                        <span className="text-[#22C55E]">{t.downloads.shaCopied}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" />
+                        <span>{t.downloads.copySha}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+                <p className="mt-1.5 truncate font-mono text-[11px] text-slate-400" title={winRelease.sha256}>
+                  {winRelease.sha256}
+                </p>
+              </div>
+
+              {/* 3-Step Visual Guide */}
+              <div className="mt-6">
+                <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  {t.downloads.winCard.stepsTitle}
+                </h4>
+                <ol className="mt-3 space-y-2.5">
+                  {t.downloads.winCard.steps.map((step, i) => (
+                    <li
+                      key={step.title}
+                      className="flex items-start gap-3 rounded-xl border border-[#334155]/60 bg-[#0F172A]/60 p-3"
+                    >
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB]/25 font-mono text-xs font-bold text-[#38BDF8]">
+                        {i + 1}
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold text-white sm:text-sm">{step.title}</p>
+                        <p className="mt-0.5 text-xs text-slate-400">{step.desc}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            {/* SmartScreen Callout */}
+            <div className="mt-5 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5">
+              <div className="flex items-start gap-2.5">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                <div>
+                  <p className="text-xs font-bold text-amber-200">
+                    {t.downloads.winCard.smartScreenTitle}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-amber-100/80">
+                    {t.downloads.winCard.smartScreenDesc}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ANDROID APK CARD */}
+          <div
+            id="descargar-android"
+            className="glass-card relative flex flex-col justify-between overflow-hidden rounded-3xl border-[#22C55E]/30 p-6 shadow-xl shadow-black/30 sm:p-8"
+          >
+            <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[#22C55E]/15 blur-3xl" />
+
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22C55E]/35 bg-[#22C55E]/15 px-3 py-1 font-mono text-xs font-semibold text-[#22C55E]">
+                  <Smartphone className="h-3.5 w-3.5" />
+                  {t.downloads.andCard.badge}
+                </span>
+                <span className="rounded-lg bg-[#22C55E]/15 px-2.5 py-1 font-mono text-xs font-bold text-[#22C55E]">
+                  {andRelease.version}
+                </span>
+              </div>
+
+              <h3 className="mt-4 font-display text-2xl font-extrabold text-white">
+                {t.downloads.andCard.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                {t.downloads.andCard.desc}
+              </p>
+
+              {/* Metadata Grid */}
+              <div className="mt-5 grid grid-cols-3 gap-2.5 rounded-xl border border-[#334155] bg-[#0F172A]/80 p-3.5 font-mono text-xs">
+                <div>
+                  <span className="block text-[10px] uppercase text-slate-400">
+                    {t.downloads.versionLabel}
+                  </span>
+                  <span className="mt-0.5 block font-semibold text-white">
+                    {andRelease.version}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[10px] uppercase text-slate-400">
+                    {t.downloads.sizeLabel}
+                  </span>
+                  <span className="mt-0.5 block font-semibold text-[#22C55E]">
+                    {andRelease.size[lang]}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[10px] uppercase text-slate-400">
+                    {t.downloads.dateLabel}
+                  </span>
+                  <span className="mt-0.5 block font-semibold text-slate-200">
+                    {andRelease.releaseDate[lang]}
+                  </span>
+                </div>
+              </div>
+
+              <p className="mt-3 flex items-start gap-2 text-xs text-slate-400">
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22C55E]" />
+                <span>
+                  <strong className="text-slate-200">{t.downloads.reqLabel}:</strong>{' '}
+                  {andRelease.requirements[lang]}
+                </span>
+              </p>
+
+              {/* Primary Download Button */}
+              <div className="mt-6">
+                <a
+                  href={getDownloadUrl(andRelease)}
+                  download={andRelease.fileName}
+                  className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#22C55E] px-6 py-4 text-base font-bold text-[#0F172A] shadow-[0_0_26px_rgba(34,197,94,0.35)] transition-all hover:bg-green-400 hover:shadow-[0_0_32px_rgba(34,197,94,0.5)] active:scale-[0.99]"
+                >
+                  <Download className="h-5 w-5" />
+                  <span>{t.downloads.andCard.downloadBtn}</span>
+                </a>
+              </div>
+
+              {/* Android Highlights */}
+              <ul className="mt-4 space-y-1.5 rounded-xl border border-[#334155]/70 bg-[#0F172A]/60 p-3.5">
+                {t.downloads.andCard.highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-2 text-xs text-slate-300">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22C55E]" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* SHA-256 Box */}
+              <div className="mt-4 rounded-xl border border-[#334155]/90 bg-[#0B1222]/90 p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-slate-400">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#22C55E]" />
+                    {t.downloads.shaLabel} · {andRelease.fileName}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleCopySha(andRelease)}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#334155] bg-[#1E293B] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-200 transition-colors hover:border-[#22C55E] hover:text-white"
+                  >
+                    {copiedSha === 'android' ? (
+                      <>
+                        <Check className="h-3 w-3 text-[#22C55E]" />
+                        <span className="text-[#22C55E]">{t.downloads.shaCopied}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" />
+                        <span>{t.downloads.copySha}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+                <p className="mt-1.5 truncate font-mono text-[11px] text-slate-400" title={andRelease.sha256}>
+                  {andRelease.sha256}
+                </p>
+              </div>
+
+              {/* 3-Step Visual Guide */}
+              <div className="mt-6">
+                <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  {t.downloads.andCard.stepsTitle}
+                </h4>
+                <ol className="mt-3 space-y-2.5">
+                  {t.downloads.andCard.steps.map((step, i) => (
+                    <li
+                      key={step.title}
+                      className="flex items-start gap-3 rounded-xl border border-[#334155]/60 bg-[#0F172A]/60 p-3"
+                    >
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#22C55E]/20 font-mono text-xs font-bold text-[#22C55E]">
+                        {i + 1}
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold text-white sm:text-sm">{step.title}</p>
+                        <p className="mt-0.5 text-xs text-slate-400">{step.desc}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Multi-Browser Extension Guide Modal */}
+      {extModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ext-modal-title"
+          onClick={() => setExtModalOpen(false)}
+        >
+          <div
+            className="glass-card-strong relative w-full max-w-2xl rounded-2xl p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h3 id="ext-modal-title" className="font-display text-xl font-bold text-white">
+                  {t.downloads.extModal.title}
+                </h3>
+                <p className="mt-1 text-xs text-slate-400 sm:text-sm">
+                  {t.downloads.extModal.subtitle}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setExtModalOpen(false)}
+                className="rounded-lg border border-[#334155] bg-[#1E293B] p-1.5 text-slate-300 hover:text-white"
+                aria-label={t.downloads.extModal.close}
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Browser Tabs */}
+            <div className="mt-5 flex flex-wrap gap-2">
+              {t.downloads.extModal.browsers.map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => setSelectedBrowser(b.id)}
+                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+                    selectedBrowser === b.id
+                      ? 'bg-[#2563EB] text-white'
+                      : 'border border-[#334155] bg-[#1E293B] text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {b.name}
+                </button>
+              ))}
+            </div>
+
+            {/* Selected Browser Instructions */}
+            <div className="mt-5 rounded-xl border border-[#334155] bg-[#0F172A]/85 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#334155]/70 pb-3 font-mono text-xs">
+                <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  {activeBrowserInfo.url}
+                </span>
+                <span className="rounded bg-[#1E293B] px-2 py-0.5 text-slate-300">
+                  {activeBrowserInfo.folder}
+                </span>
+              </div>
+              <ol className="mt-3.5 space-y-2.5">
+                {activeBrowserInfo.steps.map((s, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-200">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2563EB]/25 font-mono text-[11px] font-bold text-[#38BDF8]">
+                      {idx + 1}
+                    </span>
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="mt-5 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setExtModalOpen(false)}
+                className="rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500"
+              >
+                {t.downloads.extModal.close}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};
