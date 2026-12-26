@@ -211,7 +211,7 @@ export interface Translations {
 
 export const TRANSLATIONS: Record<Lang, Translations> = {
   es: {
-    metaTitle: 'BarquinVozControl (BVC) — Control por voz 100% offline para Windows 11 y Android',
+    metaTitle: 'BarquinVozControl Pro (BVC Pro) — Control por voz 100% offline para Windows 11',
     nav: {
       features: 'Funciones',
       commands: 'Comandos',
@@ -221,27 +221,27 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       downloadCta: 'Descargar',
     },
     hero: {
-      pill: 'v1.5.0 Windows 11 · Android próximamente · 100% Offline',
+      pill: 'BVC Pro v1.5.0 Windows 11 · Prueba gratis 72 h · 100% Offline',
       titleStart: 'Controla tu PC y móvil con la voz. ',
       titleHighlight: '100% offline',
       titleEnd: ', instantáneo y en silencio.',
       subtitle:
-        'BarquinVozControl (BVC) es un asistente de control por voz gratuito y privado creado por Barquin. Procesamiento local con Whisper + GPU CUDA (< 0,2 s), palabra clave 100% personalizable (por ejemplo «Jarvis» o el nombre que prefieras), sin enviar audio a la nube y sin respuestas habladas molestas.',
-      winBtn: 'Descargar Windows 11',
-      winSub: 'v1.5.0 · x64 Portable · 128,8 MB',
+        'BarquinVozControl Pro (BVC Pro) es el asistente de control por voz privado creado por Barquin. Procesamiento local con Whisper + GPU CUDA (< 0,2 s), palabra clave 100% personalizable (ej. «Jarvis»), 72 horas de prueba gratuita completa (luego 2,99 €/mes), sin enviar audio a la nube y sin respuestas habladas molestas.',
+      winBtn: 'Descargar BVC Pro (Windows 11)',
+      winSub: 'v1.5.0 Pro · Prueba gratis 72 h · 129,7 MB',
       andBtn: 'Android APK · Próximamente',
       andSub: 'Llegará pronto · Aún necesita pulirse',
       badges: [
         '100% Offline',
+        'Prueba gratis 72 h',
         'GPU CUDA < 0,2 s',
         'Nombre personalizable',
         'ES / EN Estricto',
         'Discord Stream On',
-        'Sin anuncios',
       ],
     },
     simulator: {
-      windowTitle: 'BarquinVozControl v1.5.0',
+      windowTitle: 'BarquinVozControl Pro v1.5.0',
       statusListening: (wakeWord) => `Escuchando «${wakeWord}»`,
       statusProcessing: 'Transcribiendo en GPU CUDA…',
       statusExecuted: 'Comando ejecutado',
@@ -357,9 +357,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     downloads: {
       eyebrow: 'CENTRO DE DESCARGAS',
-      title: 'Descarga BarquinVozControl gratis y para siempre',
+      title: 'Descarga BarquinVozControl Pro y pruébalo 72 horas gratis',
       subtitle:
-        'Sin cuentas, sin suscripciones y sin anuncios. Comprueba la integridad de cada paquete mediante su hash SHA-256 oficial.',
+        'Prueba completa durante 72 horas sin tarjeta previa y sin anuncios. Tras el periodo de prueba puedes activar tu suscripción (2,99 €/mes) desde la propia app.',
       sourceLocalBadge: 'Descarga directa local activa',
       sourceRemoteBadge: 'Servidor de releases en producción',
       versionLabel: 'Versión',
@@ -370,29 +370,29 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       copySha: 'Copiar SHA-256',
       shaCopied: 'SHA-256 copiado',
       winCard: {
-        badge: 'ESCRITORIO · WINDOWS 11',
-        title: 'BVC para Windows 11 (x64)',
-        desc: 'Paquete portable todo-en-uno con motor Whisper CUDA/CPU, Discord Stream On, mezclador ±35% y extensión multinavegador incluida.',
-        downloadBtn: 'Descargar para Windows 11 (.zip)',
+        badge: 'WINDOWS 11 · BVC PRO (72 H GRATIS)',
+        title: 'BarquinVozControl Pro para Windows 11 (x64)',
+        desc: 'Paquete portable todo-en-uno con motor Whisper CUDA/CPU, Discord Stream On, mezclador ±35% y extensión multinavegador. Incluye 72 horas de prueba gratuita completa; después 2,99 €/mes.',
+        downloadBtn: 'Descargar BVC Pro — Prueba 72 h (.zip)',
         extBtn: 'Extensión multinavegador (Opera / Chrome / Edge / Firefox)',
         stepsTitle: 'Instalación rápida en 3 pasos',
         steps: [
           {
             title: 'Descomprime el ZIP',
-            desc: 'Extrae la carpeta donde prefieras (por ejemplo, C:\\BarquinVozControl). No necesita Python.',
+            desc: 'Extrae la carpeta donde prefieras (por ejemplo, C:\\BarquinVozControlPro). No necesita Python.',
           },
           {
-            title: 'Ejecuta BarquinVozControl.exe',
-            desc: 'Al abrirlo la primera vez descargará el modelo offline automáticamente y quedará 100% local para siempre.',
+            title: 'Ejecuta BarquinVozControlPro.exe',
+            desc: 'Incluye 72 horas de prueba gratuita completa. Después podrás activar tu clave de suscripción (2,99 €/mes) en la pestaña «Suscripción».',
           },
           {
             title: 'Personaliza tu palabra clave y autoarranque (opcional)',
-            desc: 'Elige el nombre que quieras en Configuración («Jarvis» viene como ejemplo), ejecuta Crear_Acceso_Directo.bat y activa «Iniciar con Windows 11».',
+            desc: 'Elige tu nombre en Configuración («Jarvis» viene como ejemplo). Tus ajustes, modelos y licencia se guardan en %LOCALAPPDATA%\\BarquinVozControlPro al actualizar.',
           },
         ],
         smartScreenTitle: 'Nota sobre el aviso de Windows SmartScreen',
         smartScreenDesc:
-          'Al ser software independiente gratuito sin certificado comercial de pago, Windows puede mostrar «Windows protegió su PC» la primera vez. Pulsa «Más información» -> «Ejecutar de todas formas» y verifica si deseas el hash SHA-256 de arriba.',
+          'Al ser software independiente sin certificado comercial EV de pago, Windows puede mostrar «Windows protegió su PC» la primera vez. Pulsa «Más información» -> «Ejecutar de todas formas» y verifica si deseas el hash SHA-256 de arriba.',
       },
       andCard: {
         badge: 'MÓVIL · ANDROID APK',
@@ -544,19 +544,23 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     support: {
       eyebrow: 'APOYA EL PROYECTO',
-      title: 'Software libre de anuncios, creado con mimo por Barquin',
-      desc: 'BarquinVozControl es 100% gratuito, privado y desarrollado de forma independiente. Si BVC te ahorra tiempo jugando, streameando o trabajando cada día y quieres impulsar nuevas funciones como las rutinas o el puente PC ↔ Android, puedes invitarme a un café por PayPal.',
-      philosophyPills: ['Gratis para siempre', 'Sin anuncios', 'Sin suscripciones', '100% independiente'],
+      title: 'Software independiente y sin anuncios, creado por Barquin',
+      desc: 'BarquinVozControl Pro es un proyecto 100% independiente, privado y sin anuncios. Además de la suscripción de 2,99 €/mes tras las 72 horas de prueba gratuita, si quieres dar un impulso extra al desarrollo de nuevas funciones (rutinas, mini-HUD, app Android y puente Wi-Fi), puedes invitarme a un café por PayPal.',
+      philosophyPills: ['Prueba gratis 72 h', 'Solo 2,99 €/mes', 'Sin anuncios', '100% independiente'],
       donateBtn: 'Donar con PayPal',
       copyBtn: 'Copiar enlace',
       copiedBtn: '¡Enlace copiado!',
-      authorNote: 'Toda aportación es voluntaria y va directa al desarrollo continuo de BarquinVozControl.',
+      authorNote: 'Toda aportación extra es voluntaria y va directa al desarrollo continuo de BarquinVozControl Pro.',
     },
     faq: {
       eyebrow: 'PREGUNTAS FRECUENTES',
       title: 'Resolvemos tus dudas antes de instalar',
-      subtitle: 'Todo lo que necesitas saber sobre privacidad, rendimiento, acento andaluz e instalación.',
+      subtitle: 'Todo lo que necesitas saber sobre la prueba de 72 h, privacidad, rendimiento, acento andaluz e instalación.',
       items: [
+        {
+          q: '¿Cómo funciona la prueba gratuita de 72 horas y la suscripción Pro?',
+          a: 'Puedes descargar BarquinVozControl Pro directamente sin introducir tarjeta ni crear cuenta y disfrutar de 72 horas de prueba gratuita con todas las funciones desbloqueadas. Cuando termine la prueba, si quieres seguir usándolo, puedes activar tu clave de suscripción (2,99 €/mes) desde la pestaña «Suscripción» dentro de la propia app. Tus ajustes, modelos Whisper y licencia se conservan en %LOCALAPPDATA%\\BarquinVozControlPro al actualizar.',
+        },
         {
           q: '¿Tengo que llamarlo «Jarvis» o puedo cambiarle el nombre?',
           a: 'Puedes ponerle el nombre o palabra clave que quieras. «Jarvis» aparece en la web y viene de inicio únicamente como ejemplo por defecto. Tanto en Windows 11 como en Android puedes cambiar la palabra clave de activación en Configuración (por ejemplo «Barquin», «Asistente», «Nova», «PC» o cualquier nombre propio).',
@@ -578,8 +582,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           a: 'Dentro de la carpeta descomprimida de BVC encontrarás las carpetas opera_extension y browser_extensions. Solo tienes que abrir el panel de extensiones de Opera, Chrome, Edge o Firefox, activar el modo desarrollador y cargar la carpeta descomprimida en menos de 20 segundos. Tienes la guía paso a paso en el botón del Centro de Descargas.',
         },
         {
-          q: '¿Por qué aparece el aviso de Windows SmartScreen al ejecutar BarquinVozControl.exe?',
-          a: 'Windows SmartScreen muestra una advertencia preventiva ante cualquier ejecutable independiente que no esté firmado con un certificado corporativo EV (de pago anual elevado). Es totalmente normal en software indie gratuito. Puedes comprobar que el archivo es auténtico verificando su hash SHA-256 y luego pulsar «Más información» -> «Ejecutar de todas formas».',
+          q: '¿Por qué aparece el aviso de Windows SmartScreen al ejecutar BarquinVozControlPro.exe?',
+          a: 'Windows SmartScreen muestra una advertencia preventiva ante cualquier ejecutable independiente que no esté firmado con un certificado corporativo EV (de pago anual elevado). Es totalmente normal en software indie. Puedes comprobar que el archivo es auténtico verificando su hash SHA-256 y luego pulsar «Más información» -> «Ejecutar de todas formas».',
         },
         {
           q: '¿Cómo instalo el APK de BarquinVozControl en Android?',
@@ -591,7 +595,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       tagline: 'Asistente de control por voz 100% offline para Windows 11 y Android.',
       copyright: '© 2026 BarquinVozControl (BVC) · Creado por Barquin',
       quickDownloads: 'Descargas rápidas',
-      winLink: 'Windows 11 x64 (v1.5.0)',
+      winLink: 'Windows 11 x64 — BVC Pro (v1.5.0)',
       andLink: 'Android APK (Próximamente)',
       navigation: 'Navegación',
       supportTitle: 'Apoyar el proyecto',
@@ -600,7 +604,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
   },
 
   en: {
-    metaTitle: 'BarquinVozControl (BVC) — 100% Offline Voice Control for Windows 11 & Android',
+    metaTitle: 'BarquinVozControl Pro (BVC Pro) — 100% Offline Voice Control for Windows 11',
     nav: {
       features: 'Features',
       commands: 'Commands',
@@ -610,27 +614,27 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       downloadCta: 'Download',
     },
     hero: {
-      pill: 'v1.5.0 Windows 11 · Android coming soon · 100% Offline',
+      pill: 'BVC Pro v1.5.0 Windows 11 · 72h Free Trial · 100% Offline',
       titleStart: 'Control your PC & phone by voice. ',
       titleHighlight: '100% offline',
       titleEnd: ', instant, and silent.',
       subtitle:
-        'BarquinVozControl (BVC) is a free, private voice control assistant created by Barquin. Local Whisper + NVIDIA CUDA processing (< 0.2 s), 100% customizable wake word (e.g. "Jarvis" or any name you choose), zero cloud audio uploads, and no annoying spoken TTS replies.',
-      winBtn: 'Download Windows 11',
-      winSub: 'v1.5.0 · x64 Portable · 128.8 MB',
+        'BarquinVozControl Pro (BVC Pro) is the private voice control assistant created by Barquin. Local Whisper + NVIDIA CUDA processing (< 0.2 s), 100% customizable wake word (e.g. "Jarvis"), full 72-hour free trial (then €2.99/month), zero cloud audio uploads, and no annoying spoken TTS replies.',
+      winBtn: 'Download BVC Pro (Windows 11)',
+      winSub: 'v1.5.0 Pro · 72h Free Trial · 129.7 MB',
       andBtn: 'Android APK · Coming Soon',
       andSub: 'Arriving soon · Still being polished',
       badges: [
         '100% Offline',
+        '72h Free Trial',
         'GPU CUDA < 0.2 s',
         'Custom Wake Word',
         'Strict ES / EN',
         'Discord Stream On',
-        'Zero Ads',
       ],
     },
     simulator: {
-      windowTitle: 'BarquinVozControl v1.5.0',
+      windowTitle: 'BarquinVozControl Pro v1.5.0',
       statusListening: (wakeWord) => `Listening for "${wakeWord}"`,
       statusProcessing: 'Transcribing on GPU CUDA…',
       statusExecuted: 'Command executed',
@@ -746,9 +750,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     downloads: {
       eyebrow: 'DOWNLOAD CENTER',
-      title: 'Download BarquinVozControl free forever',
+      title: 'Download BarquinVozControl Pro — 72-hour free trial',
       subtitle:
-        'No accounts, no subscriptions, and no ads. Verify every package integrity using its official SHA-256 checksum.',
+        'Enjoy a full 72-hour free trial with no card required upfront and zero ads. After the trial, activate your subscription (€2.99/month) right inside the app.',
       sourceLocalBadge: 'Local direct download active',
       sourceRemoteBadge: 'Production release server',
       versionLabel: 'Version',
@@ -759,29 +763,29 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       copySha: 'Copy SHA-256',
       shaCopied: 'SHA-256 copied',
       winCard: {
-        badge: 'DESKTOP · WINDOWS 11',
-        title: 'BVC for Windows 11 (x64)',
-        desc: 'All-in-one portable package with Whisper CUDA/CPU engine, Discord Stream On, ±35% volume mixer, and multi-browser extension included.',
-        downloadBtn: 'Download for Windows 11 (.zip)',
+        badge: 'WINDOWS 11 · BVC PRO (72H FREE TRIAL)',
+        title: 'BarquinVozControl Pro for Windows 11 (x64)',
+        desc: 'All-in-one portable package with Whisper CUDA/CPU engine, Discord Stream On, ±35% volume mixer, and multi-browser extension. Includes a full 72-hour free trial; then €2.99/month.',
+        downloadBtn: 'Download BVC Pro — 72h Trial (.zip)',
         extBtn: 'Multi-browser extension guide (Opera / Chrome / Edge / Firefox)',
         stepsTitle: 'Quick 3-step setup',
         steps: [
           {
             title: 'Extract the ZIP archive',
-            desc: 'Unzip anywhere you like (e.g. C:\\BarquinVozControl). No Python installation needed.',
+            desc: 'Unzip anywhere you like (e.g. C:\\BarquinVozControlPro). No Python installation needed.',
           },
           {
-            title: 'Launch BarquinVozControl.exe',
-            desc: 'On first run it automatically downloads the offline Whisper model and stays 100% local forever.',
+            title: 'Launch BarquinVozControlPro.exe',
+            desc: 'Includes a full 72-hour free trial. Afterwards, activate your subscription key (€2.99/month) inside the "Subscription" tab.',
           },
           {
             title: 'Customize your wake word & autostart (optional)',
-            desc: 'Set any assistant name in Settings ("Jarvis" is just the default example), run Crear_Acceso_Directo.bat, and enable "Start with Windows 11".',
+            desc: 'Pick any assistant name in Settings ("Jarvis" is just the default example). Your settings, Whisper models, and license are preserved in %LOCALAPPDATA%\\BarquinVozControlPro across updates.',
           },
         ],
         smartScreenTitle: 'Note about Windows SmartScreen warning',
         smartScreenDesc:
-          'Because BVC is free independent software without a costly commercial EV certificate, Windows may show "Windows protected your PC" on first launch. Click "More info" -> "Run anyway", and feel free to verify the SHA-256 hash above.',
+          'Because BVC Pro is independent software without a costly commercial EV certificate, Windows may show "Windows protected your PC" on first launch. Click "More info" -> "Run anyway", and feel free to verify the SHA-256 hash above.',
       },
       andCard: {
         badge: 'MOBILE · ANDROID APK',
@@ -934,18 +938,22 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     support: {
       eyebrow: 'SUPPORT THE PROJECT',
       title: 'Ad-free independent software crafted by Barquin',
-      desc: 'BarquinVozControl is 100% free, private, and independently developed. If BVC makes gaming, streaming, or daily work smoother and you want to help fuel upcoming features like voice routines and the PC ↔ Android Wi-Fi bridge, you can buy me a coffee via PayPal.',
-      philosophyPills: ['Free forever', 'No ads', 'No subscriptions', '100% independent'],
+      desc: 'BarquinVozControl Pro is 100% independent, private, and ad-free. Beyond the €2.99/month subscription after your 72-hour free trial, if you want to give extra support to upcoming features like voice routines, the gaming mini-HUD, and the Android app, you can buy me a coffee via PayPal.',
+      philosophyPills: ['72h free trial', 'Only €2.99/mo', 'No ads', '100% independent'],
       donateBtn: 'Donate with PayPal',
       copyBtn: 'Copy link',
       copiedBtn: 'Link copied!',
-      authorNote: 'Every contribution is completely optional and goes straight into BarquinVozControl development.',
+      authorNote: 'Every extra contribution is completely optional and goes straight into BarquinVozControl Pro development.',
     },
     faq: {
       eyebrow: 'FREQUENTLY ASKED QUESTIONS',
       title: 'Answers before you download',
-      subtitle: 'Everything you need to know about privacy, GPU/CPU support, Andalusian accent, and installation.',
+      subtitle: 'Everything you need to know about the 72h trial, privacy, GPU/CPU support, Andalusian accent, and setup.',
       items: [
+        {
+          q: 'How do the 72-hour free trial and Pro subscription work?',
+          a: 'You can download BarquinVozControl Pro directly with no credit card or account required and enjoy a full 72-hour free trial with every feature unlocked. Once the trial ends, you can activate a subscription key (€2.99/month) right inside the app\'s "Subscription" tab. Your settings, Whisper models, and license stay safely preserved in %LOCALAPPDATA%\\BarquinVozControlPro when updating.',
+        },
         {
           q: 'Do I have to call it "Jarvis", or can I change its name?',
           a: 'You can give it any name or wake word you like. "Jarvis" is shown across the site and pre-filled solely as a default example. On both Windows 11 and Android, you can change the wake word anytime in Settings (for example "Barquin", "Nova", "Computer", or your own custom name).',
@@ -967,8 +975,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           a: 'Inside your extracted BVC folder you will find opera_extension and browser_extensions. Open the extensions page in Opera, Chrome, Edge, or Firefox, enable Developer Mode, and load the unpacked folder in under 20 seconds. See the step-by-step guide in the Download Center.',
         },
         {
-          q: 'Why does Windows SmartScreen warn when opening BarquinVozControl.exe?',
-          a: 'Windows SmartScreen displays a preventive warning for any independent executable that is not signed with an expensive annual EV corporate certificate. This is completely normal for free indie software. You can verify file authenticity with the SHA-256 hash above and click "More info" -> "Run anyway".',
+          q: 'Why does Windows SmartScreen warn when opening BarquinVozControlPro.exe?',
+          a: 'Windows SmartScreen displays a preventive warning for any independent executable that is not signed with an expensive annual EV corporate certificate. This is completely normal for indie software. You can verify file authenticity with the SHA-256 hash above and click "More info" -> "Run anyway".',
         },
         {
           q: 'How do I install the BVC APK on Android?',
@@ -980,7 +988,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       tagline: '100% offline voice control assistant for Windows 11 and Android.',
       copyright: '© 2026 BarquinVozControl (BVC) · Created by Barquin',
       quickDownloads: 'Quick Downloads',
-      winLink: 'Windows 11 x64 (v1.5.0)',
+      winLink: 'Windows 11 x64 — BVC Pro (v1.5.0)',
       andLink: 'Android APK (Coming soon)',
       navigation: 'Navigation',
       supportTitle: 'Support the project',
