@@ -137,9 +137,13 @@ export interface Translations {
     };
     andCard: {
       badge: string;
+      comingSoonTag: string;
       title: string;
       desc: string;
       downloadBtn: string;
+      comingSoonBtn: string;
+      comingSoonTitle: string;
+      comingSoonDesc: string;
       highlights: string[];
       stepsTitle: string;
       steps: { title: string; desc: string }[];
@@ -217,7 +221,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       downloadCta: 'Descargar',
     },
     hero: {
-      pill: 'v1.5.0 Windows 11 · APK v1.0.1 Android · 100% Offline',
+      pill: 'v1.5.0 Windows 11 · Android próximamente · 100% Offline',
       titleStart: 'Controla tu PC y móvil con la voz. ',
       titleHighlight: '100% offline',
       titleEnd: ', instantáneo y en silencio.',
@@ -225,8 +229,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         'BarquinVozControl (BVC) es un asistente de control por voz gratuito y privado creado por Barquin. Procesamiento local con Whisper + GPU CUDA (< 0,2 s), palabra clave 100% personalizable (por ejemplo «Jarvis» o el nombre que prefieras), sin enviar audio a la nube y sin respuestas habladas molestas.',
       winBtn: 'Descargar Windows 11',
       winSub: 'v1.5.0 · x64 Portable · 128,8 MB',
-      andBtn: 'Descargar Android APK',
-      andSub: 'v1.0.1 · Android 8.0+ · 4,54 MB',
+      andBtn: 'Android APK · Próximamente',
+      andSub: 'Llegará pronto · Aún necesita pulirse',
       badges: [
         '100% Offline',
         'GPU CUDA < 0,2 s',
@@ -323,9 +327,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         },
       },
       androidStrip: {
-        badge: 'COMPAÑERO MÓVIL · APK v1.0.1 (~4,5 MB)',
-        title: 'BarquinVozControl también en Android 8.0+',
-        desc: 'Reconocimiento de voz nativo es-ES con normalizador fonético andaluz y palabra clave personalizable (ej. «Jarvis» o el nombre que tú elijas). Abre cualquier app instalada, busca o reproduce en YouTube, Spotify, Google, Maps, Amazon y Wikipedia, controla volumen y reproducción, enciende la linterna, abre Wi-Fi/Bluetooth/Ajustes/Alarmas y enseña tus propios alias.',
+        badge: 'PRÓXIMAMENTE · COMPAÑERO MÓVIL ANDROID',
+        title: 'BarquinVozControl también llegará a Android 8.0+',
+        desc: 'Reconocimiento de voz nativo es-ES con normalizador fonético andaluz y palabra clave personalizable (ej. «Jarvis» o el nombre que tú elijas). Abre cualquier app instalada, busca o reproduce en YouTube, Spotify, Google, Maps, Amazon y Wikipedia, controla volumen y reproducción, enciende la linterna, abre Wi-Fi/Bluetooth/Ajustes/Alarmas y enseña tus propios alias. Aún necesita pulirse antes de abrir la descarga.',
         pills: [
           'Android 8.0+',
           'Normalizador andaluz',
@@ -333,7 +337,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           'Linterna · Wi-Fi · Alarmas',
           'Alias personalizados',
         ],
-        cta: 'Ir a descarga Android',
+        cta: 'Ver estado de Android',
       },
     },
     commandsSection: {
@@ -392,9 +396,14 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       },
       andCard: {
         badge: 'MÓVIL · ANDROID APK',
+        comingSoonTag: 'PRÓXIMAMENTE',
         title: 'BVC para Android (APK)',
         desc: 'Asistente ligero (~4,54 MB) con palabra clave personalizable (ej. «Jarvis»), normalizador fonético andaluz, control multimedia, linterna, ajustes y alias locales.',
         downloadBtn: 'Descargar APK Android (v1.0.1)',
+        comingSoonBtn: 'Descarga anulada temporalmente · Llegará pronto',
+        comingSoonTitle: 'Llegará pronto — aún necesita pulirse',
+        comingSoonDesc:
+          'La versión de Android está en fase final de ajustes y pruebas. Hemos pausado temporalmente la descarga pública para pulirla bien y ofrecerte una experiencia estable desde el primer día.',
         highlights: [
           'Voz nativa es-ES con soporte de acento andaluz',
           'YouTube, Spotify, Google, Maps, Amazon y Wikipedia',
@@ -583,7 +592,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       copyright: '© 2026 BarquinVozControl (BVC) · Creado por Barquin',
       quickDownloads: 'Descargas rápidas',
       winLink: 'Windows 11 x64 (v1.5.0)',
-      andLink: 'Android APK (v1.0.1)',
+      andLink: 'Android APK (Próximamente)',
       navigation: 'Navegación',
       supportTitle: 'Apoyar el proyecto',
       supportLink: 'Donar vía PayPal',
@@ -601,7 +610,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       downloadCta: 'Download',
     },
     hero: {
-      pill: 'v1.5.0 Windows 11 · APK v1.0.1 Android · 100% Offline',
+      pill: 'v1.5.0 Windows 11 · Android coming soon · 100% Offline',
       titleStart: 'Control your PC & phone by voice. ',
       titleHighlight: '100% offline',
       titleEnd: ', instant, and silent.',
@@ -609,8 +618,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         'BarquinVozControl (BVC) is a free, private voice control assistant created by Barquin. Local Whisper + NVIDIA CUDA processing (< 0.2 s), 100% customizable wake word (e.g. "Jarvis" or any name you choose), zero cloud audio uploads, and no annoying spoken TTS replies.',
       winBtn: 'Download Windows 11',
       winSub: 'v1.5.0 · x64 Portable · 128.8 MB',
-      andBtn: 'Download Android APK',
-      andSub: 'v1.0.1 · Android 8.0+ · 4.54 MB',
+      andBtn: 'Android APK · Coming Soon',
+      andSub: 'Arriving soon · Still being polished',
       badges: [
         '100% Offline',
         'GPU CUDA < 0.2 s',
@@ -707,9 +716,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         },
       },
       androidStrip: {
-        badge: 'MOBILE COMPANION · APK v1.0.1 (~4.5 MB)',
-        title: 'BarquinVozControl on Android 8.0+ too',
-        desc: 'Native es-ES speech recognition with Andalusian phonetic normalization and customizable wake word (e.g. "Jarvis" or any name you like). Launch any installed app, search or play on YouTube, Spotify, Google, Maps, Amazon & Wikipedia, control volume & playback, toggle flashlight, open Wi-Fi/Bluetooth/Settings/Alarms, and teach custom aliases.',
+        badge: 'COMING SOON · ANDROID MOBILE COMPANION',
+        title: 'BarquinVozControl is coming to Android 8.0+ too',
+        desc: 'Native es-ES speech recognition with Andalusian phonetic normalization and customizable wake word (e.g. "Jarvis" or any name you like). Launch any installed app, search or play on YouTube, Spotify, Google, Maps, Amazon & Wikipedia, control volume & playback, toggle flashlight, open Wi-Fi/Bluetooth/Settings/Alarms, and teach custom aliases. Still being polished before public download.',
         pills: [
           'Android 8.0+',
           'Andalusian Normalizer',
@@ -717,7 +726,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           'Flashlight · Wi-Fi · Alarms',
           'Custom Aliases',
         ],
-        cta: 'Go to Android download',
+        cta: 'Check Android status',
       },
     },
     commandsSection: {
@@ -776,9 +785,14 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       },
       andCard: {
         badge: 'MOBILE · ANDROID APK',
+        comingSoonTag: 'COMING SOON',
         title: 'BVC for Android (APK)',
         desc: 'Lightweight assistant (~4.54 MB) with customizable wake word (e.g. "Jarvis"), Andalusian phonetic normalizer, media controls, flashlight, system toggles, and local aliases.',
         downloadBtn: 'Download Android APK (v1.0.1)',
+        comingSoonBtn: 'Download paused · Coming soon',
+        comingSoonTitle: 'Coming soon — still being polished',
+        comingSoonDesc:
+          'The Android version is currently undergoing final polish and testing. Public downloads are temporarily disabled so we can deliver a rock-solid experience from day one.',
         highlights: [
           'Native es-ES voice with Andalusian phonetic support',
           'YouTube, Spotify, Google, Maps, Amazon & Wikipedia',
@@ -967,7 +981,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       copyright: '© 2026 BarquinVozControl (BVC) · Created by Barquin',
       quickDownloads: 'Quick Downloads',
       winLink: 'Windows 11 x64 (v1.5.0)',
-      andLink: 'Android APK (v1.0.1)',
+      andLink: 'Android APK (Coming soon)',
       navigation: 'Navigation',
       supportTitle: 'Support the project',
       supportLink: 'Donate via PayPal',

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   Check,
+  Clock,
   Copy,
   Download,
   ExternalLink,
@@ -11,6 +12,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Smartphone,
+  Wrench,
   X,
 } from 'lucide-react';
 import {
@@ -229,9 +231,15 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
           {/* ANDROID APK CARD */}
           <div
             id="descargar-android"
-            className="glass-card relative flex flex-col justify-between overflow-hidden rounded-3xl border-[#22C55E]/30 p-6 shadow-xl shadow-black/30 sm:p-8"
+            className={`glass-card relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 shadow-xl shadow-black/30 sm:p-8 ${
+              andRelease.available ? 'border-[#22C55E]/30' : 'border-amber-500/35'
+            }`}
           >
-            <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[#22C55E]/15 blur-3xl" />
+            <div
+              className={`pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full blur-3xl ${
+                andRelease.available ? 'bg-[#22C55E]/15' : 'bg-amber-500/10'
+              }`}
+            />
 
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -239,9 +247,16 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                   <Smartphone className="h-3.5 w-3.5" />
                   {t.downloads.andCard.badge}
                 </span>
-                <span className="rounded-lg bg-[#22C55E]/15 px-2.5 py-1 font-mono text-xs font-bold text-[#22C55E]">
-                  {andRelease.version}
-                </span>
+                {andRelease.available ? (
+                  <span className="rounded-lg bg-[#22C55E]/15 px-2.5 py-1 font-mono text-xs font-bold text-[#22C55E]">
+                    {andRelease.version}
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 font-mono text-xs font-bold text-amber-300">
+                    <Clock className="h-3.5 w-3.5" />
+                    {t.downloads.andCard.comingSoonTag}
+                  </span>
+                )}
               </div>
 
               <h3 className="mt-4 font-display text-2xl font-extrabold text-white">
@@ -287,16 +302,44 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 </span>
               </p>
 
-              {/* Primary Download Button */}
-              <div className="mt-6">
-                <a
-                  href={getDownloadUrl(andRelease)}
-                  download={andRelease.fileName}
-                  className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#22C55E] px-6 py-4 text-base font-bold text-[#0F172A] shadow-[0_0_26px_rgba(34,197,94,0.35)] transition-all hover:bg-green-400 hover:shadow-[0_0_32px_rgba(34,197,94,0.5)] active:scale-[0.99]"
-                >
-                  <Download className="h-5 w-5" />
-                  <span>{t.downloads.andCard.downloadBtn}</span>
-                </a>
+              {/* Primary Download Button (or Disabled Coming Soon State) */}
+              <div className="mt-6 space-y-3">
+                {andRelease.available ? (
+                  <a
+                    href={getDownloadUrl(andRelease)}
+                    download={andRelease.fileName}
+                    className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#22C55E] px-6 py-4 text-base font-bold text-[#0F172A] shadow-[0_0_26px_rgba(34,197,94,0.35)] transition-all hover:bg-green-400 hover:shadow-[0_0_32px_rgba(34,197,94,0.5)] active:scale-[0.99]"
+                  >
+                    <Download className="h-5 w-5" />
+                    <span>{t.downloads.andCard.downloadBtn}</span>
+                  </a>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      disabled
+                      aria-disabled="true"
+                      className="flex w-full cursor-not-allowed items-center justify-center gap-2.5 rounded-xl border border-amber-500/35 bg-[#1E293B]/80 px-6 py-4 text-sm font-bold text-slate-400 opacity-90 sm:text-base"
+                    >
+                      <Wrench className="h-5 w-5 shrink-0 text-amber-400" />
+                      <span>{t.downloads.andCard.comingSoonBtn}</span>
+                    </button>
+
+                    <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5">
+                      <div className="flex items-start gap-2.5">
+                        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                        <div>
+                          <p className="text-xs font-bold text-amber-200">
+                            {t.downloads.andCard.comingSoonTitle}
+                          </p>
+                          <p className="mt-1 text-xs leading-relaxed text-amber-100/85">
+                            {t.downloads.andCard.comingSoonDesc}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Android Highlights */}
@@ -309,35 +352,37 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 ))}
               </ul>
 
-              {/* SHA-256 Box */}
-              <div className="mt-4 rounded-xl border border-[#334155]/90 bg-[#0B1222]/90 p-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-slate-400">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#22C55E]" />
-                    {t.downloads.shaLabel} · {andRelease.fileName}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopySha(andRelease)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#334155] bg-[#1E293B] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-200 transition-colors hover:border-[#22C55E] hover:text-white"
-                  >
-                    {copiedSha === 'android' ? (
-                      <>
-                        <Check className="h-3 w-3 text-[#22C55E]" />
-                        <span className="text-[#22C55E]">{t.downloads.shaCopied}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3 w-3" />
-                        <span>{t.downloads.copySha}</span>
-                      </>
-                    )}
-                  </button>
+              {/* SHA-256 Box (only shown when download is live) */}
+              {andRelease.available && (
+                <div className="mt-4 rounded-xl border border-[#334155]/90 bg-[#0B1222]/90 p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-slate-400">
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#22C55E]" />
+                      {t.downloads.shaLabel} · {andRelease.fileName}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopySha(andRelease)}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#334155] bg-[#1E293B] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-200 transition-colors hover:border-[#22C55E] hover:text-white"
+                    >
+                      {copiedSha === 'android' ? (
+                        <>
+                          <Check className="h-3 w-3 text-[#22C55E]" />
+                          <span className="text-[#22C55E]">{t.downloads.shaCopied}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" />
+                          <span>{t.downloads.copySha}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  <p className="mt-1.5 truncate font-mono text-[11px] text-slate-400" title={andRelease.sha256}>
+                    {andRelease.sha256}
+                  </p>
                 </div>
-                <p className="mt-1.5 truncate font-mono text-[11px] text-slate-400" title={andRelease.sha256}>
-                  {andRelease.sha256}
-                </p>
-              </div>
+              )}
 
               {/* 3-Step Visual Guide */}
               <div className="mt-6">

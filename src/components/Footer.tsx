@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, ExternalLink, Heart } from 'lucide-react';
+import { Clock, Download, ExternalLink, Heart } from 'lucide-react';
 import { PAYPAL_URL, RELEASES, getDownloadUrl } from '../config/releases';
 import type { Translations } from '../data/translations';
 import { BvcLogo } from './BvcLogo';
@@ -45,14 +45,21 @@ export const Footer: React.FC<FooterProps> = ({ t }) => {
                 </a>
               </li>
               <li>
-                <a
-                  href={getDownloadUrl(RELEASES.android)}
-                  download={RELEASES.android.fileName}
-                  className="inline-flex items-center gap-1.5 text-slate-300 transition-colors hover:text-[#22C55E]"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  {t.footer.andLink}
-                </a>
+                {RELEASES.android.available ? (
+                  <a
+                    href={getDownloadUrl(RELEASES.android)}
+                    download={RELEASES.android.fileName}
+                    className="inline-flex items-center gap-1.5 text-slate-300 transition-colors hover:text-[#22C55E]"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    {t.footer.andLink}
+                  </a>
+                ) : (
+                  <span className="inline-flex cursor-not-allowed items-center gap-1.5 text-slate-500">
+                    <Clock className="h-3.5 w-3.5 text-amber-400/80" />
+                    {t.footer.andLink}
+                  </span>
+                )}
               </li>
             </ul>
           </div>

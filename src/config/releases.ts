@@ -2,6 +2,7 @@ export type DownloadSourceMode = 'local' | 'remote';
 
 export interface ReleaseAsset {
   id: 'windows' | 'android';
+  available: boolean;
   name: string;
   platform: string;
   version: string;
@@ -40,6 +41,7 @@ export const PAYPAL_URL = 'https://paypal.me/Barquinvozcontrol';
 export const RELEASES: Record<'windows' | 'android', ReleaseAsset> = {
   windows: {
     id: 'windows',
+    available: true,
     name: 'BarquinVozControl para Windows 11',
     platform: 'Windows 11 (x64)',
     version: 'v1.5.0',
@@ -68,6 +70,7 @@ export const RELEASES: Record<'windows' | 'android', ReleaseAsset> = {
   },
   android: {
     id: 'android',
+    available: false,
     name: 'BarquinVozControl para Android',
     platform: 'Android 8.0+ (APK)',
     version: 'v1.0.1',

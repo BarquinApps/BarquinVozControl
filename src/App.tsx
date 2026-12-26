@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Monitor, ShieldCheck, Smartphone } from 'lucide-react';
+import { Clock, Monitor, ShieldCheck, Smartphone } from 'lucide-react';
+import { RELEASES } from './config/releases';
 import { CommandExplorer } from './components/CommandExplorer';
 import { DownloadCenter } from './components/DownloadCenter';
 import { FaqSection } from './components/FaqSection';
@@ -85,20 +86,37 @@ export const App: React.FC = () => {
                     </div>
                   </a>
 
-                  <a
-                    href="#descargar-android"
-                    className="group flex items-center justify-center gap-3 rounded-xl border border-[#334155] bg-[#1E293B]/90 px-6 py-3.5 text-left text-white transition-all hover:border-[#22C55E]/70 hover:bg-[#1E293B] active:scale-[0.99]"
-                  >
-                    <Smartphone className="h-5 w-5 shrink-0 text-[#22C55E]" />
-                    <div>
-                      <span className="block text-sm font-bold leading-tight">
-                        {t.hero.andBtn}
-                      </span>
-                      <span className="block font-mono text-[11px] text-slate-400">
-                        {t.hero.andSub}
-                      </span>
-                    </div>
-                  </a>
+                  {RELEASES.android.available ? (
+                    <a
+                      href="#descargar-android"
+                      className="group flex items-center justify-center gap-3 rounded-xl border border-[#334155] bg-[#1E293B]/90 px-6 py-3.5 text-left text-white transition-all hover:border-[#22C55E]/70 hover:bg-[#1E293B] active:scale-[0.99]"
+                    >
+                      <Smartphone className="h-5 w-5 shrink-0 text-[#22C55E]" />
+                      <div>
+                        <span className="block text-sm font-bold leading-tight">
+                          {t.hero.andBtn}
+                        </span>
+                        <span className="block font-mono text-[11px] text-slate-400">
+                          {t.hero.andSub}
+                        </span>
+                      </div>
+                    </a>
+                  ) : (
+                    <a
+                      href="#descargar-android"
+                      className="group flex items-center justify-center gap-3 rounded-xl border border-amber-500/35 bg-[#1E293B]/65 px-6 py-3.5 text-left text-slate-200 transition-all hover:border-amber-400/60 hover:bg-[#1E293B]/85"
+                    >
+                      <Clock className="h-5 w-5 shrink-0 text-amber-400" />
+                      <div>
+                        <span className="block text-sm font-bold leading-tight text-amber-200">
+                          {t.hero.andBtn}
+                        </span>
+                        <span className="block font-mono text-[11px] text-slate-400">
+                          {t.hero.andSub}
+                        </span>
+                      </div>
+                    </a>
+                  )}
                 </div>
 
                 {/* Quick Trust Badges */}
