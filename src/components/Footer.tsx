@@ -1,6 +1,6 @@
 import React from 'react';
 import { Clock, Download, ExternalLink, Heart } from 'lucide-react';
-import { PAYPAL_URL, RELEASES, getDownloadUrl } from '../config/releases';
+import { DOWNLOAD_SOURCE, PAYPAL_URL, RELEASES, getDownloadUrl } from '../config/releases';
 import type { Translations } from '../data/translations';
 import { BvcLogo } from './BvcLogo';
 
@@ -38,6 +38,8 @@ export const Footer: React.FC<FooterProps> = ({ t }) => {
                 <a
                   href={getDownloadUrl(RELEASES.windows)}
                   download={RELEASES.windows.fileName}
+                  target={DOWNLOAD_SOURCE === 'remote' ? '_blank' : undefined}
+                  rel={DOWNLOAD_SOURCE === 'remote' ? 'noopener noreferrer' : undefined}
                   className="inline-flex items-center gap-1.5 text-slate-300 transition-colors hover:text-[#38BDF8]"
                 >
                   <Download className="h-3.5 w-3.5" />

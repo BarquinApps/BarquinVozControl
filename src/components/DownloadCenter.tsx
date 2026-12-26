@@ -142,11 +142,28 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 <a
                   href={getDownloadUrl(winRelease)}
                   download={winRelease.fileName}
+                  target={DOWNLOAD_SOURCE === 'remote' ? '_blank' : undefined}
+                  rel={DOWNLOAD_SOURCE === 'remote' ? 'noopener noreferrer' : undefined}
                   className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#2563EB] px-6 py-4 text-base font-bold text-white shadow-[0_0_28px_rgba(37,99,235,0.45)] transition-all hover:bg-blue-500 hover:shadow-[0_0_32px_rgba(56,189,248,0.5)] active:scale-[0.99]"
                 >
                   <Download className="h-5 w-5" />
                   <span>{t.downloads.winCard.downloadBtn}</span>
                 </a>
+
+                {DOWNLOAD_SOURCE === 'remote' && (
+                  <p className="text-center text-xs text-slate-400">
+                    {lang === 'es' ? '¿No arranca la descarga? ' : 'Download not starting? '}
+                    <a
+                      href="https://github.com/danielcorralbarquin/BarquinVozControl/releases/tag/v1.5.0"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-[#38BDF8] underline decoration-[#38BDF8]/50 underline-offset-2 hover:text-white"
+                    >
+                      {lang === 'es' ? 'Abrir directamente en GitHub Releases' : 'Open directly on GitHub Releases'}
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </p>
+                )}
 
                 <button
                   type="button"
