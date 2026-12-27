@@ -154,7 +154,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                   <p className="text-center text-xs text-slate-400">
                     {lang === 'es' ? '¿No arranca la descarga? ' : 'Download not starting? '}
                     <a
-                      href="https://github.com/danielcorralbarquin/BarquinVozControl/releases/tag/v1.5.0"
+                      href="https://github.com/BarquinApps/BarquinVozControl/releases/tag/v1.5.0"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-medium text-[#38BDF8] underline decoration-[#38BDF8]/50 underline-offset-2 hover:text-white"

@@ -62,7 +62,7 @@ export const RELEASES: Record<'windows' | 'android', ReleaseAsset> = {
     sha256: 'B07BC7CE7F69101F796C16E38017ECEA18079691609AA9D4E0B5D434DAB666D6',
     localUrl: './downloads/BarquinVozControlPro-v1.5.0-Windows-x64.zip',
     remoteUrl:
-      'https://github.com/danielcorralbarquin/BarquinVozControl/releases/download/v1.5.0/BarquinVozControlPro-v1.5.0-Windows-x64.zip',
+      'https://github.com/BarquinApps/BarquinVozControl/releases/download/v1.5.0/BarquinVozControlPro-v1.5.0-Windows-x64.zip',
     requirements: {
       es: 'Windows 11 64-bit · GPU NVIDIA CUDA opcional (respaldo automático CPU)',
       en: 'Windows 11 64-bit · Optional NVIDIA CUDA GPU (automatic CPU fallback)',
@@ -91,7 +91,7 @@ export const RELEASES: Record<'windows' | 'android', ReleaseAsset> = {
     sha256: 'B07DA1F957855E61F1AD2C1370C218D8C761A5D585B4073E30A622374F219D5A',
     localUrl: './downloads/BarquinVozControl-v1.0.1-Android.apk',
     remoteUrl:
-      'https://github.com/danielcorralbarquin/BarquinVozControl/releases/download/v1.5.0/BarquinVozControl-v1.0.1-Android.apk',
+      'https://github.com/BarquinApps/BarquinVozControl/releases/download/v1.5.0/BarquinVozControl-v1.0.1-Android.apk',
     requirements: {
       es: 'Android 8.0 (Oreo) o superior · Micrófono integrado o auriculares',
       en: 'Android 8.0 (Oreo) or higher · Built-in microphone or headset',
