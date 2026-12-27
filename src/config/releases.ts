@@ -54,12 +54,12 @@ export const RELEASES: Record<'windows' | 'android', ReleaseAsset> = {
       es: '129,7 MB',
       en: '129.7 MB',
     },
-    sizeBytes: 136006906,
+    sizeBytes: 136017956,
     releaseDate: {
-      es: '23 Dic 2026',
-      en: 'Dec 23, 2026',
+      es: '27 Dic 2026',
+      en: 'Dec 27, 2026',
     },
-    sha256: '82A8354581B68202F43B20158F992ED09C9E09D145AC82AC3BEE9C2EC0B66686',
+    sha256: 'F0F14D555372B689F8A448BC6C092B13B7B93F470A8C78CE66E7332A0877138F',
     localUrl: './downloads/BarquinVozControlPro-v1.5.0-Windows-x64.zip',
     remoteUrl:
       'https://github.com/danielcorralbarquin/BarquinVozControl/releases/download/v1.5.0/BarquinVozControlPro-v1.5.0-Windows-x64.zip',
