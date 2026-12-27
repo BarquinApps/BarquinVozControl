@@ -228,7 +228,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       subtitle:
         'BarquinVozControl Pro (BVC Pro) es el asistente de control por voz privado creado por Barquin. Procesamiento local con Whisper + GPU CUDA (< 0,2 s), palabra clave 100% personalizable (ej. «Jarvis»), 72 horas de prueba gratuita completa (luego 2,99 €/mes), sin enviar audio a la nube y sin respuestas habladas molestas.',
       winBtn: 'Descargar BVC Pro (Windows 11)',
-      winSub: 'v1.5.0 Pro · Prueba gratis 72 h · 129,7 MB',
+      winSub: 'v1.5.0 Pro · Prueba gratis 72 h · 129,8 MB',
       andBtn: 'Android APK · Próximamente',
       andSub: 'Llegará pronto · Aún necesita pulirse',
       badges: [
@@ -621,7 +621,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       subtitle:
         'BarquinVozControl Pro (BVC Pro) is the private voice control assistant created by Barquin. Local Whisper + NVIDIA CUDA processing (< 0.2 s), 100% customizable wake word (e.g. "Jarvis"), full 72-hour free trial (then €2.99/month), zero cloud audio uploads, and no annoying spoken TTS replies.',
       winBtn: 'Download BVC Pro (Windows 11)',
-      winSub: 'v1.5.0 Pro · 72h Free Trial · 129.7 MB',
+      winSub: 'v1.5.0 Pro · 72h Free Trial · 129.8 MB',
       andBtn: 'Android APK · Coming Soon',
       andSub: 'Arriving soon · Still being polished',
       badges: [
