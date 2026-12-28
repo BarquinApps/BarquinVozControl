@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080E1B" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#13223A" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.2" cy="0.2" r="0.5">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.85" cy="0.75" r="0.5">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#glow1)" />
+  <rect width="1200" height="630" fill="url(#glow2)" />
+
+  <g stroke="#334155" stroke-opacity="0.22" stroke-width="1">
+    <path d="M0 105H1200 M0 210H1200 M0 315H1200 M0 420H1200 M0 525H1200" />
+    <path d="M150 0V630 M300 0V630 M450 0V630 M600 0V630 M750 0V630 M900 0V630 M1050 0V630" />
+  </g>
+
+  <rect x="80" y="72" width="465" height="44" rx="22" fill="#1E293B" stroke="#334155" stroke-width="1.5" />
+  <circle cx="108" cy="94" r="6" fill="#22C55E" />
+  <text x="128" y="100" fill="#E2E8F0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="600">
+    BVC Pro v1.6.0 · Windows 11 · 100% Offline
+  </text>
+
+  <text x="80" y="210" fill="#FFFFFF" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="66" font-weight="800">
+    Controla tu PC gaming
+  </text>
+  <text x="80" y="286" fill="url(#accent)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="66" font-weight="800">
+    con tu voz. Sin Alt+Tab.
+  </text>
+
+  <text x="80" y="352" fill="#CBD5E1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="26" font-weight="400">
+    Whisper GPU (NVIDIA CUDA + AMD/Intel Vulkan) · 553 comandos ES/EN
+  </text>
+  <text x="80" y="390" fill="#94A3B8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24" font-weight="400">
+    Discord Stream On · Mezclador por app y pestaña · Entiende acento andaluz
+  </text>
+
+  <g font-family="Consolas, monospace" font-size="18" font-weight="600">
+    <rect x="80" y="445" width="235" height="48" rx="12" fill="#2563EB" />
+    <text x="108" y="476" fill="#FFFFFF">72 h GRATIS sin tarjeta</text>
+
+    <rect x="335" y="445" width="245" height="48" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5" />
+    <text x="360" y="476" fill="#38BDF8">100% Offline · &lt; 0,25 s</text>
+
+    <rect x="600" y="445" width="275" height="48" rx="12" fill="#1E293B" stroke="#22C55E" stroke-width="1.5" />
+    <text x="625" y="476" fill="#22C55E">Cupón FUNDADOR50 (50%)</text>
+  </g>
+
+  <text x="80" y="566" fill="#64748B" font-family="Consolas, monospace" font-size="20">
+    BarquinVozControl Pro (BVC Pro) · barquinapps.github.io/BarquinVozControl
+  </text>
+</svg>

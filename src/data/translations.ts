@@ -217,12 +217,12 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       commands: 'Comandos',
       downloads: 'Descargas',
       versions: 'Versiones',
-      support: 'Apoyar',
+      support: 'Oferta',
       downloadCta: 'Descargar',
     },
     hero: {
       pill: 'BVC Pro v1.6.0 Windows 11 · Prueba gratis 72 h · CUDA + Vulkan',
-      titleStart: 'Controla tu PC y móvil con la voz. ',
+      titleStart: 'Controla tu PC gaming con la voz. ',
       titleHighlight: '100% offline',
       titleEnd: ', instantáneo y en silencio.',
       subtitle:
@@ -615,12 +615,12 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       commands: 'Commands',
       downloads: 'Downloads',
       versions: 'Versions',
-      support: 'Support',
+      support: 'Launch Offer',
       downloadCta: 'Download',
     },
     hero: {
       pill: 'BVC Pro v1.6.0 Windows 11 · 72h Free Trial · CUDA + Vulkan',
-      titleStart: 'Control your PC & phone by voice. ',
+      titleStart: 'Control your gaming PC by voice. ',
       titleHighlight: '100% offline',
       titleEnd: ', instant, and silent.',
       subtitle:

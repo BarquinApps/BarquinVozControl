@@ -29,14 +29,30 @@ export interface ReleaseAsset {
   };
 }
 
-/**
- * Cambia DOWNLOAD_SOURCE a 'remote' cuando subas los instaladores a
- * GitHub Releases o Cloudflare R2 (ver README_DESPLIEGUE.md).
- * En 'local', se sirven directamente desde public/downloads/.
- */
 export const DOWNLOAD_SOURCE: DownloadSourceMode = 'remote';
 
+export const SITE_URL = 'https://barquinapps.github.io/BarquinVozControl/';
+export const GITHUB_RELEASES_URL =
+  'https://github.com/BarquinApps/BarquinVozControl/releases/tag/v1.6.0';
+export const STRIPE_PAYMENT_LINK_URL =
+  'https://buy.stripe.com/cNieVe3ccgq00EUcPV4ZG01';
 export const PAYPAL_URL = 'https://paypal.me/Barquinvozcontrol';
+
+export const FOUNDER_PROMO = {
+  active: true,
+  code: 'FUNDADOR50',
+  maxUses: 100,
+  priceFirstMonth: '1,49 €',
+  priceRegular: '2,99 €/mes',
+};
+
+export const COMMUNITY_LINKS = {
+  discord: '',
+  demoVideoUrl: '',
+  tiktok: '',
+  youtube: '',
+  instagram: '',
+};
 
 export const RELEASES: Record<'windows' | 'android', ReleaseAsset> = {
   windows: {
@@ -101,4 +117,8 @@ export const RELEASES: Record<'windows' | 'android', ReleaseAsset> = {
 
 export function getDownloadUrl(asset: ReleaseAsset): string {
   return DOWNLOAD_SOURCE === 'remote' ? asset.remoteUrl : asset.localUrl;
+}
+
+export function getVirusTotalUrl(sha256: string): string {
+  return `https://www.virustotal.com/gui/file/${sha256.toLowerCase()}`;
 }

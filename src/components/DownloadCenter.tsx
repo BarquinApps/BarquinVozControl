@@ -7,18 +7,24 @@ import {
   ExternalLink,
   HardDrive,
   Info,
+  MessageSquare,
   Monitor,
   Puzzle,
   ShieldAlert,
   ShieldCheck,
   Smartphone,
+  Sparkles,
   Wrench,
   X,
 } from 'lucide-react';
 import {
+  COMMUNITY_LINKS,
   DOWNLOAD_SOURCE,
+  FOUNDER_PROMO,
+  GITHUB_RELEASES_URL,
   RELEASES,
   getDownloadUrl,
+  getVirusTotalUrl,
   type ReleaseAsset,
 } from '../config/releases';
 import type { Lang } from '../data/commands';
@@ -31,6 +37,7 @@ interface DownloadCenterProps {
 
 export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
   const [copiedSha, setCopiedSha] = useState<'windows' | 'android' | null>(null);
+  const [copiedPromo, setCopiedPromo] = useState(false);
   const [extModalOpen, setExtModalOpen] = useState(false);
   const [selectedBrowser, setSelectedBrowser] = useState<'opera' | 'chrome' | 'edge' | 'firefox'>(
     'opera'
@@ -45,6 +52,12 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
     window.setTimeout(() => setCopiedSha((prev) => (prev === asset.id ? null : prev)), 2200);
   };
 
+  const handleCopyPromo = () => {
+    navigator.clipboard?.writeText(FOUNDER_PROMO.code).catch(() => {});
+    setCopiedPromo(true);
+    window.setTimeout(() => setCopiedPromo(false), 2200);
+  };
+
   const activeBrowserInfo =
     t.downloads.extModal.browsers.find((b) => b.id === selectedBrowser) ??
     t.downloads.extModal.browsers[0];
@@ -54,7 +67,6 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/40 to-transparent" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#38BDF8]">
@@ -74,9 +86,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
           </span>
         </div>
 
-        {/* Two Main Download Cards */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* WINDOWS 11 CARD */}
           <div
             id="descargar-windows"
             className="glass-card relative flex flex-col justify-between overflow-hidden rounded-3xl border-[#2563EB]/40 p-6 shadow-xl shadow-black/30 sm:p-8"
@@ -101,7 +111,6 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 {t.downloads.winCard.desc}
               </p>
 
-              {/* Metadata Grid */}
               <div className="mt-5 grid grid-cols-3 gap-2.5 rounded-xl border border-[#334155] bg-[#0F172A]/80 p-3.5 font-mono text-xs">
                 <div>
                   <span className="block text-[10px] uppercase text-slate-400">
@@ -137,8 +146,45 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 </span>
               </p>
 
-              {/* Primary + Secondary Action Buttons */}
-              <div className="mt-6 space-y-3">
+              {FOUNDER_PROMO.active && (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#22C55E]/35 bg-[#22C55E]/10 px-3.5 py-2.5 text-xs">
+                  <div className="flex items-center gap-2 text-slate-200">
+                    <Sparkles className="h-4 w-4 shrink-0 text-[#22C55E]" />
+                    <span>
+                      {lang === 'es' ? (
+                        <>
+                          Cupón <strong className="font-mono text-white">{FOUNDER_PROMO.code}</strong>:
+                          50 % dto. el 1.er mes ({FOUNDER_PROMO.priceFirstMonth})
+                        </>
+                      ) : (
+                        <>
+                          Code <strong className="font-mono text-white">{FOUNDER_PROMO.code}</strong>:
+                          50% off 1st month (€1.49)
+                        </>
+                      )}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyPromo}
+                    className="inline-flex items-center gap-1 rounded-md border border-[#22C55E]/40 bg-[#0F172A]/85 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#22C55E] transition-colors hover:bg-[#22C55E]/20"
+                  >
+                    {copiedPromo ? (
+                      <>
+                        <Check className="h-3 w-3" />
+                        <span>{lang === 'es' ? 'Copiado' : 'Copied'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" />
+                        <span>{lang === 'es' ? 'Copiar' : 'Copy'}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+
+              <div className="mt-5 space-y-3">
                 <a
                   href={getDownloadUrl(winRelease)}
                   download={winRelease.fileName}
@@ -154,12 +200,14 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                   <p className="text-center text-xs text-slate-400">
                     {lang === 'es' ? '¿No arranca la descarga? ' : 'Download not starting? '}
                     <a
-                      href="https://github.com/BarquinApps/BarquinVozControl/releases/tag/v1.6.0"
+                      href={GITHUB_RELEASES_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-medium text-[#38BDF8] underline decoration-[#38BDF8]/50 underline-offset-2 hover:text-white"
                     >
-                      {lang === 'es' ? 'Abrir directamente en GitHub Releases' : 'Open directly on GitHub Releases'}
+                      {lang === 'es'
+                        ? 'Abrir directamente en GitHub Releases'
+                        : 'Open directly on GitHub Releases'}
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   </p>
@@ -175,37 +223,50 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 </button>
               </div>
 
-              {/* SHA-256 Box */}
-              <div className="mt-4 rounded-xl border border-[#334155]/90 bg-[#0B1222]/90 p-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-slate-400">
+              <div className="mt-4 rounded-xl border border-[#334155]/90 bg-[#0B1222]/90 p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-slate-300">
                     <ShieldCheck className="h-3.5 w-3.5 text-[#22C55E]" />
                     {t.downloads.shaLabel} · {winRelease.fileName}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopySha(winRelease)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#334155] bg-[#1E293B] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-200 transition-colors hover:border-[#38BDF8] hover:text-white"
-                  >
-                    {copiedSha === 'windows' ? (
-                      <>
-                        <Check className="h-3 w-3 text-[#22C55E]" />
-                        <span className="text-[#22C55E]">{t.downloads.shaCopied}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3 w-3" />
-                        <span>{t.downloads.copySha}</span>
-                      </>
-                    )}
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <a
+                      href={getVirusTotalUrl(winRelease.sha256)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#22C55E]/40 bg-[#22C55E]/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#22C55E] transition-colors hover:bg-[#22C55E]/20"
+                    >
+                      <ShieldCheck className="h-3 w-3" />
+                      <span>VirusTotal</span>
+                      <ExternalLink className="h-2.5 w-2.5" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopySha(winRelease)}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#334155] bg-[#1E293B] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-200 transition-colors hover:border-[#38BDF8] hover:text-white"
+                    >
+                      {copiedSha === 'windows' ? (
+                        <>
+                          <Check className="h-3 w-3 text-[#22C55E]" />
+                          <span className="text-[#22C55E]">{t.downloads.shaCopied}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" />
+                          <span>{t.downloads.copySha}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
-                <p className="mt-1.5 truncate font-mono text-[11px] text-slate-400" title={winRelease.sha256}>
+                <p
+                  className="mt-1.5 truncate font-mono text-[11px] text-slate-400"
+                  title={winRelease.sha256}
+                >
                   {winRelease.sha256}
                 </p>
               </div>
 
-              {/* 3-Step Visual Guide */}
               <div className="mt-6">
                 <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
                   {t.downloads.winCard.stepsTitle}
@@ -229,23 +290,34 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
               </div>
             </div>
 
-            {/* SmartScreen Callout */}
-            <div className="mt-5 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5">
+            <div className="mt-5 rounded-xl border border-amber-500/35 bg-amber-500/10 p-4">
               <div className="flex items-start gap-2.5">
                 <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
-                <div>
+                <div className="space-y-2">
                   <p className="text-xs font-bold text-amber-200">
                     {t.downloads.winCard.smartScreenTitle}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-amber-100/80">
+                  <p className="text-xs leading-relaxed text-amber-100/85">
                     {t.downloads.winCard.smartScreenDesc}
                   </p>
+                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5 font-mono text-[11px] text-amber-200">
+                    <span className="rounded bg-amber-500/20 px-2 py-0.5">
+                      {lang === 'es' ? '1. Verifica en VirusTotal' : '1. Check VirusTotal'}
+                    </span>
+                    <span className="text-amber-400/70">→</span>
+                    <span className="rounded bg-amber-500/20 px-2 py-0.5">
+                      {lang === 'es' ? '2. Más información' : '2. More info'}
+                    </span>
+                    <span className="text-amber-400/70">→</span>
+                    <span className="rounded bg-amber-500/20 px-2 py-0.5">
+                      {lang === 'es' ? '3. Ejecutar de todas formas' : '3. Run anyway'}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* ANDROID APK CARD */}
           <div
             id="descargar-android"
             className={`glass-card relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 shadow-xl shadow-black/30 sm:p-8 ${
@@ -283,7 +355,6 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 {t.downloads.andCard.desc}
               </p>
 
-              {/* Metadata Grid */}
               <div className="mt-5 grid grid-cols-3 gap-2.5 rounded-xl border border-[#334155] bg-[#0F172A]/80 p-3.5 font-mono text-xs">
                 <div>
                   <span className="block text-[10px] uppercase text-slate-400">
@@ -319,7 +390,6 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 </span>
               </p>
 
-              {/* Primary Download Button (or Disabled Coming Soon State) */}
               <div className="mt-6 space-y-3">
                 {andRelease.available ? (
                   <a
@@ -355,11 +425,26 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                         </div>
                       </div>
                     </div>
+
+                    {COMMUNITY_LINKS.discord && (
+                      <a
+                        href={COMMUNITY_LINKS.discord}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#5865F2]/50 bg-[#5865F2]/15 px-4 py-3 text-xs font-semibold text-indigo-200 transition-colors hover:bg-[#5865F2]/25 hover:text-white"
+                      >
+                        <MessageSquare className="h-4 w-4" />
+                        <span>
+                          {lang === 'es'
+                            ? 'Entra al Discord para probar antes la beta Android y el Mini-HUD'
+                            : 'Join Discord for early access to Android beta & Mini-HUD'}
+                        </span>
+                      </a>
+                    )}
                   </>
                 )}
               </div>
 
-              {/* Android Highlights */}
               <ul className="mt-4 space-y-1.5 rounded-xl border border-[#334155]/70 bg-[#0F172A]/60 p-3.5">
                 {t.downloads.andCard.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-2 text-xs text-slate-300">
@@ -369,7 +454,6 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 ))}
               </ul>
 
-              {/* SHA-256 Box (only shown when download is live) */}
               {andRelease.available && (
                 <div className="mt-4 rounded-xl border border-[#334155]/90 bg-[#0B1222]/90 p-3">
                   <div className="flex items-center justify-between gap-2">
@@ -395,13 +479,15 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                       )}
                     </button>
                   </div>
-                  <p className="mt-1.5 truncate font-mono text-[11px] text-slate-400" title={andRelease.sha256}>
+                  <p
+                    className="mt-1.5 truncate font-mono text-[11px] text-slate-400"
+                    title={andRelease.sha256}
+                  >
                     {andRelease.sha256}
                   </p>
                 </div>
               )}
 
-              {/* 3-Step Visual Guide */}
               <div className="mt-6">
                 <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
                   {t.downloads.andCard.stepsTitle}
@@ -428,7 +514,6 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
         </div>
       </div>
 
-      {/* Multi-Browser Extension Guide Modal */}
       {extModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
@@ -460,7 +545,6 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
               </button>
             </div>
 
-            {/* Browser Tabs */}
             <div className="mt-5 flex flex-wrap gap-2">
               {t.downloads.extModal.browsers.map((b) => (
                 <button
@@ -478,7 +562,6 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
               ))}
             </div>
 
-            {/* Selected Browser Instructions */}
             <div className="mt-5 rounded-xl border border-[#334155] bg-[#0F172A]/85 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#334155]/70 pb-3 font-mono text-xs">
                 <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">
