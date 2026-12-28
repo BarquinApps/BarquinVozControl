@@ -44,28 +44,28 @@ export const RELEASES: Record<'windows' | 'android', ReleaseAsset> = {
     available: true,
     name: 'BarquinVozControl Pro para Windows 11',
     platform: 'Windows 11 (x64)',
-    version: 'v1.5.0 Pro',
+    version: 'v1.6.0 Pro',
     packageNote: {
       es: 'Paquete ZIP portable con 72 horas de prueba gratuita completa (después 2,99 €/mes)',
       en: 'Portable ZIP package with a full 72-hour free trial (then €2.99/month)',
     },
-    fileName: 'BarquinVozControlPro-v1.5.0-Windows-x64.zip',
+    fileName: 'BarquinVozControlPro-v1.6.0-Windows-x64.zip',
     size: {
       es: '129,8 MB',
       en: '129.8 MB',
     },
-    sizeBytes: 136073427,
+    sizeBytes: 136089792,
     releaseDate: {
-      es: '27 Dic 2026',
-      en: 'Dec 27, 2026',
+      es: '28 Dic 2026',
+      en: 'Dec 28, 2026',
     },
-    sha256: '97D9582D42E5C699922E8490D6DCFEAB4F503AD205B2EAAEAF2D1F04DA5842F6',
-    localUrl: './downloads/BarquinVozControlPro-v1.5.0-Windows-x64.zip',
+    sha256: '95F6C4B6C5D1478AA789C6D0F82B67FCD6FEA4E784DF31F9D41D18C557FD7D73',
+    localUrl: './downloads/BarquinVozControlPro-v1.6.0-Windows-x64.zip',
     remoteUrl:
-      'https://github.com/BarquinApps/BarquinVozControl/releases/download/v1.5.0/BarquinVozControlPro-v1.5.0-Windows-x64.zip',
+      'https://github.com/BarquinApps/BarquinVozControl/releases/download/v1.6.0/BarquinVozControlPro-v1.6.0-Windows-x64.zip',
     requirements: {
-      es: 'Windows 11 64-bit · GPU NVIDIA CUDA opcional (respaldo automático CPU)',
-      en: 'Windows 11 64-bit · Optional NVIDIA CUDA GPU (automatic CPU fallback)',
+      es: 'Windows 11 64-bit · GPU NVIDIA CUDA / AMD RDNA2+ / Intel Arc Vulkan opcional (respaldo automático CPU)',
+      en: 'Windows 11 64-bit · Optional NVIDIA CUDA / AMD RDNA2+ / Intel Arc Vulkan GPU (automatic CPU fallback)',
     },
   },
   android: {

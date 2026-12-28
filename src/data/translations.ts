@@ -221,27 +221,27 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       downloadCta: 'Descargar',
     },
     hero: {
-      pill: 'BVC Pro v1.5.0 Windows 11 · Prueba gratis 72 h · 100% Offline',
+      pill: 'BVC Pro v1.6.0 Windows 11 · Prueba gratis 72 h · CUDA + Vulkan',
       titleStart: 'Controla tu PC y móvil con la voz. ',
       titleHighlight: '100% offline',
       titleEnd: ', instantáneo y en silencio.',
       subtitle:
-        'BarquinVozControl Pro (BVC Pro) es el asistente de control por voz privado creado por Barquin. Procesamiento local con Whisper + GPU CUDA (< 0,2 s), palabra clave 100% personalizable (ej. «Jarvis»), 72 horas de prueba gratuita completa (luego 2,99 €/mes), sin enviar audio a la nube y sin respuestas habladas molestas.',
+        'BarquinVozControl Pro (BVC Pro) es el asistente de control por voz privado creado por Barquin. Aceleración automática en GPU NVIDIA (CUDA) y AMD/Intel (Vulkan), 553 formas de comandos verificadas (ES + EN), palabra clave personalizable (ej. «Jarvis») y 72 horas de prueba gratuita completa (luego 2,99 €/mes).',
       winBtn: 'Descargar BVC Pro (Windows 11)',
-      winSub: 'v1.5.0 Pro · Prueba gratis 72 h · 129,8 MB',
+      winSub: 'v1.6.0 Pro · Prueba gratis 72 h · 129,8 MB',
       andBtn: 'Android APK · Próximamente',
       andSub: 'Llegará pronto · Aún necesita pulirse',
       badges: [
         '100% Offline',
         'Prueba gratis 72 h',
-        'GPU CUDA < 0,2 s',
+        'GPU CUDA + Vulkan',
+        '553 Comandos ES/EN',
         'Nombre personalizable',
-        'ES / EN Estricto',
         'Discord Stream On',
       ],
     },
     simulator: {
-      windowTitle: 'BarquinVozControl Pro v1.5.0',
+      windowTitle: 'BarquinVozControl Pro v1.6.0',
       statusListening: (wakeWord) => `Escuchando «${wakeWord}»`,
       statusProcessing: 'Transcribiendo en GPU CUDA…',
       statusExecuted: 'Comando ejecutado',
@@ -268,15 +268,15 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       genericDetail: 'Procesado 100% offline · Ningún audio salió del PC',
     },
     features: {
-      eyebrow: 'CAPACIDADES REALES EN WINDOWS 11 (v1.5.0)',
+      eyebrow: 'CAPACIDADES REALES EN WINDOWS 11 (v1.6.0 PRO)',
       title: 'Diseñado para jugar, streamear y trabajar sin soltar el teclado',
       subtitle:
         'Cada función está pensada para responder en milisegundos, respetar tu privacidad y adaptarse a tu forma natural de hablar.',
       cards: {
         whisper: {
-          badge: 'MOTOR LOCAL < 0,2 s',
-          title: 'Whisper + GPU CUDA adaptado al andaluz',
-          desc: 'Ejecuta Whisper large-v3-turbo en GPU NVIDIA (float16) con respaldo automático a CPU (int8), filtro anti-ruido y nivelación AGC. Entrenado y normalizado específicamente para el castellano del sur de España: seseo, ceceo y -s aspirada.',
+          badge: 'MOTOR LOCAL CUDA + VULKAN',
+          title: 'Whisper GPU automático (NVIDIA, AMD e Intel) adaptado al andaluz',
+          desc: 'Aceleración automática en GPU NVIDIA (CUDA < 0,25 s), AMD RDNA2+ / Intel Arc (whisper.cpp Vulkan ~0,3 s) y respaldo automático a CPU (int8) con filtro anti-ruido y nivelación AGC. Adaptado al castellano del sur de España (seseo, ceceo y -s aspirada).',
           bullets: [
             'Ningún audio sale jamás de tu equipo',
             'Normalizador fonético andaluz integrado',
@@ -514,8 +514,13 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         },
         {
           version: 'v1.5.0',
-          title: 'Modo bilingüe estricto ES / EN + BVC Android v1.0.1',
-          desc: 'Cambio instantáneo de idioma en 0 s bloqueando comandos cruzados, retorno de foco perfeccionado para juegos y lanzamiento de la app compañera Android.',
+          title: 'Modo bilingüe estricto ES / EN y edición BVC Pro',
+          desc: 'Cambio instantáneo de idioma en 0 s bloqueando comandos cruzados, retorno de foco perfeccionado para juegos y lanzamiento de BVC Pro con 72 h de prueba gratuita.',
+        },
+        {
+          version: 'v1.6.0',
+          title: 'GPU automática NVIDIA CUDA + AMD/Intel Vulkan y 553 comandos',
+          desc: 'Motor whisper.cpp Vulkan automático para GPUs AMD RDNA2+ e Intel Arc (~0,3 s), CUDA bajo demanda (< 0,25 s) y catálogo ampliado con 39 grupos y 553 formas verificadas (409 ES + 144 EN).',
           current: true,
         },
       ],
@@ -570,8 +575,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           a: 'Sí, al 100%. Todo el reconocimiento de voz se ejecuta localmente en tu propio ordenador mediante Whisper (CUDA o CPU) y las reglas locales de BVC. Ninguna grabación se envía a servidores externos, no hay cuentas de usuario, no hay telemetría ni respuestas habladas (TTS). La única conexión opcional ocurre la primera vez para descargar el modelo Whisper a tu carpeta local.',
         },
         {
-          q: '¿Necesito una tarjeta gráfica NVIDIA para usar BVC?',
-          a: 'No es obligatoria. Si tienes GPU NVIDIA compatible con CUDA, BVC usa Whisper large-v3-turbo en float16 con latencias por debajo de 0,2 segundos. Si tu PC no tiene GPU NVIDIA, BVC cambia automáticamente al respaldo en CPU (int8) con filtro anti-ruido y nivelación AGC para que funcione sin configuración manual.',
+          q: '¿Necesito una tarjeta gráfica NVIDIA o funciona con AMD, Intel y CPU?',
+          a: 'Funciona en prácticamente cualquier PC con Windows 11. Desde v1.6.0, BVC Pro detecta automáticamente tu hardware: GPU NVIDIA (CUDA < 0,25 s, descarga automática la 1.ª vez), GPU AMD RDNA2+ o Intel Arc (motor whisper.cpp Vulkan ~0,3 s) y respaldo automático en CPU (int8) con filtro anti-ruido y nivelación AGC.',
         },
         {
           q: '¿Cómo funciona la adaptación al acento andaluz?',
@@ -595,7 +600,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       tagline: 'Asistente de control por voz 100% offline para Windows 11 y Android.',
       copyright: '© 2026 BarquinVozControl (BVC) · Creado por Barquin',
       quickDownloads: 'Descargas rápidas',
-      winLink: 'Windows 11 x64 — BVC Pro (v1.5.0)',
+      winLink: 'Windows 11 x64 — BVC Pro (v1.6.0)',
       andLink: 'Android APK (Próximamente)',
       navigation: 'Navegación',
       supportTitle: 'Apoyar el proyecto',
@@ -614,27 +619,27 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       downloadCta: 'Download',
     },
     hero: {
-      pill: 'BVC Pro v1.5.0 Windows 11 · 72h Free Trial · 100% Offline',
+      pill: 'BVC Pro v1.6.0 Windows 11 · 72h Free Trial · CUDA + Vulkan',
       titleStart: 'Control your PC & phone by voice. ',
       titleHighlight: '100% offline',
       titleEnd: ', instant, and silent.',
       subtitle:
-        'BarquinVozControl Pro (BVC Pro) is the private voice control assistant created by Barquin. Local Whisper + NVIDIA CUDA processing (< 0.2 s), 100% customizable wake word (e.g. "Jarvis"), full 72-hour free trial (then €2.99/month), zero cloud audio uploads, and no annoying spoken TTS replies.',
+        'BarquinVozControl Pro (BVC Pro) is the private voice control assistant created by Barquin. Automatic GPU acceleration on NVIDIA (CUDA) and AMD/Intel (Vulkan), 553 verified command forms (ES + EN), customizable wake word (e.g. "Jarvis"), and a full 72-hour free trial (then €2.99/month).',
       winBtn: 'Download BVC Pro (Windows 11)',
-      winSub: 'v1.5.0 Pro · 72h Free Trial · 129.8 MB',
+      winSub: 'v1.6.0 Pro · 72h Free Trial · 129.8 MB',
       andBtn: 'Android APK · Coming Soon',
       andSub: 'Arriving soon · Still being polished',
       badges: [
         '100% Offline',
         '72h Free Trial',
-        'GPU CUDA < 0.2 s',
+        'CUDA + Vulkan GPU',
+        '553 ES/EN Commands',
         'Custom Wake Word',
-        'Strict ES / EN',
         'Discord Stream On',
       ],
     },
     simulator: {
-      windowTitle: 'BarquinVozControl Pro v1.5.0',
+      windowTitle: 'BarquinVozControl Pro v1.6.0',
       statusListening: (wakeWord) => `Listening for "${wakeWord}"`,
       statusProcessing: 'Transcribing on GPU CUDA…',
       statusExecuted: 'Command executed',
@@ -661,15 +666,15 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       genericDetail: 'Processed 100% offline · No audio left your PC',
     },
     features: {
-      eyebrow: 'REAL WINDOWS 11 CAPABILITIES (v1.5.0)',
+      eyebrow: 'REAL WINDOWS 11 CAPABILITIES (v1.6.0 PRO)',
       title: 'Built for gaming, streaming, and productivity hands-free',
       subtitle:
         'Every feature is engineered for sub-second latency, complete local privacy, and natural everyday speech.',
       cards: {
         whisper: {
-          badge: 'LOCAL ENGINE < 0.2 s',
-          title: 'Whisper + GPU CUDA tuned for Southern Spanish',
-          desc: 'Runs Whisper large-v3-turbo on NVIDIA GPU (float16) with automatic CPU fallback (int8), noise reduction, and AGC leveling. Specifically tuned for Andalusian Spanish phonetics (seseo, ceceo, aspirated -s).',
+          badge: 'LOCAL CUDA + VULKAN ENGINE',
+          title: 'Automatic Whisper GPU (NVIDIA, AMD & Intel) tuned for Southern Spanish',
+          desc: 'Automatic GPU acceleration on NVIDIA (CUDA < 0.25 s), AMD RDNA2+ / Intel Arc (whisper.cpp Vulkan ~0.3 s), and automatic CPU fallback (int8) with noise reduction and AGC leveling. Tuned for Andalusian Spanish phonetics (seseo, ceceo, aspirated -s).',
           bullets: [
             'No audio ever leaves your computer',
             'Built-in Andalusian phonetic normalizer',
@@ -907,8 +912,13 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         },
         {
           version: 'v1.5.0',
-          title: 'Strict ES / EN Bilingual Mode + BVC Android v1.0.1',
-          desc: '0 s language switching with cross-language command lock, improved game focus return, and companion Android APK release.',
+          title: 'Strict ES / EN Bilingual Mode & BVC Pro Edition',
+          desc: '0 s language switching with cross-language command lock, improved game focus return, and BVC Pro launch with 72-hour free trial.',
+        },
+        {
+          version: 'v1.6.0',
+          title: 'Automatic NVIDIA CUDA + AMD/Intel Vulkan GPU & 553 Commands',
+          desc: 'Automatic whisper.cpp Vulkan acceleration for AMD RDNA2+ & Intel Arc GPUs (~0.3 s), on-demand CUDA (< 0.25 s), and an expanded catalog with 39 groups & 553 verified command forms (409 ES + 144 EN).',
           current: true,
         },
       ],
@@ -963,8 +973,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           a: 'Yes, 100%. All speech recognition runs locally on your own computer via Whisper (CUDA or CPU) and local BVC parsers. No recording is ever uploaded, there are no user accounts, no telemetry, and no spoken TTS replies. The only optional network fetch happens on first run to download the Whisper model to your local folder.',
         },
         {
-          q: 'Do I need an NVIDIA graphics card, or does CPU work too?',
-          a: 'An NVIDIA GPU is optional. With a CUDA-capable NVIDIA card, BVC runs Whisper large-v3-turbo in float16 under 0.2 seconds. Without one, BVC automatically falls back to CPU (int8) with noise filtering and AGC leveling—no manual setup required.',
+          q: 'Do I need an NVIDIA graphics card, or does AMD, Intel & CPU work too?',
+          a: 'It runs on virtually any Windows 11 PC. Starting in v1.6.0, BVC Pro automatically detects your hardware: NVIDIA GPUs (CUDA < 0.25 s, auto-downloaded on first run), AMD RDNA2+ & Intel Arc GPUs (whisper.cpp Vulkan ~0.3 s), and automatic CPU (int8) fallback with noise filtering and AGC leveling.',
         },
         {
           q: 'How does the Andalusian Spanish accent adaptation work?',
@@ -988,7 +998,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       tagline: '100% offline voice control assistant for Windows 11 and Android.',
       copyright: '© 2026 BarquinVozControl (BVC) · Created by Barquin',
       quickDownloads: 'Quick Downloads',
-      winLink: 'Windows 11 x64 — BVC Pro (v1.5.0)',
+      winLink: 'Windows 11 x64 — BVC Pro (v1.6.0)',
       andLink: 'Android APK (Coming soon)',
       navigation: 'Navigation',
       supportTitle: 'Support the project',
