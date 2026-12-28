@@ -221,14 +221,14 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       downloadCta: 'Descargar',
     },
     hero: {
-      pill: 'BVC Pro v1.6.0 Windows 11 · Prueba gratis 72 h · CUDA + Vulkan',
+      pill: 'BVC Pro v1.6.1 Windows 11 · Prueba gratis 72 h · CUDA + Vulkan',
       titleStart: 'Controla tu PC gaming con la voz. ',
       titleHighlight: '100% offline',
       titleEnd: ', instantáneo y en silencio.',
       subtitle:
         'BarquinVozControl Pro (BVC Pro) es el asistente de control por voz privado creado por Barquin. Aceleración automática en GPU NVIDIA (CUDA) y AMD/Intel (Vulkan), 553 formas de comandos verificadas (ES + EN), palabra clave personalizable (ej. «Jarvis») y 72 horas de prueba gratuita completa (luego 2,99 €/mes).',
       winBtn: 'Descargar BVC Pro (Windows 11)',
-      winSub: 'v1.6.0 Pro · Prueba gratis 72 h · 129,8 MB',
+      winSub: 'v1.6.1 Pro · Prueba gratis 72 h · 129,8 MB',
       andBtn: 'Android APK · Próximamente',
       andSub: 'Llegará pronto · Aún necesita pulirse',
       badges: [
@@ -241,7 +241,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       ],
     },
     simulator: {
-      windowTitle: 'BarquinVozControl Pro v1.6.0',
+      windowTitle: 'BarquinVozControl Pro v1.6.1',
       statusListening: (wakeWord) => `Escuchando «${wakeWord}»`,
       statusProcessing: 'Transcribiendo en GPU CUDA…',
       statusExecuted: 'Comando ejecutado',
@@ -268,7 +268,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       genericDetail: 'Procesado 100% offline · Ningún audio salió del PC',
     },
     features: {
-      eyebrow: 'CAPACIDADES REALES EN WINDOWS 11 (v1.6.0 PRO)',
+      eyebrow: 'CAPACIDADES REALES EN WINDOWS 11 (v1.6.1 PRO)',
       title: 'Diseñado para jugar, streamear y trabajar sin soltar el teclado',
       subtitle:
         'Cada función está pensada para responder en milisegundos, respetar tu privacidad y adaptarse a tu forma natural de hablar.',
@@ -518,9 +518,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           desc: 'Cambio instantáneo de idioma en 0 s bloqueando comandos cruzados, retorno de foco perfeccionado para juegos y lanzamiento de BVC Pro con 72 h de prueba gratuita.',
         },
         {
-          version: 'v1.6.0',
+          version: 'v1.6.1',
           title: 'GPU automática NVIDIA CUDA + AMD/Intel Vulkan y 553 comandos',
-          desc: 'Motor whisper.cpp Vulkan automático para GPUs AMD RDNA2+ e Intel Arc (~0,3 s), CUDA bajo demanda (< 0,25 s) y catálogo ampliado con 39 grupos y 553 formas verificadas (409 ES + 144 EN).',
+          desc: 'Motor whisper.cpp Vulkan automático para GPUs AMD RDNA2+ e Intel Arc (~0,3 s), CUDA bajo demanda (< 0,25 s), catálogo ampliado con 39 grupos y 553 formas verificadas (409 ES + 144 EN) y mejoras de estabilidad en v1.6.1.',
           current: true,
         },
       ],
@@ -600,7 +600,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       tagline: 'Asistente de control por voz 100% offline para Windows 11 y Android.',
       copyright: '© 2026 BarquinVozControl (BVC) · Creado por Barquin',
       quickDownloads: 'Descargas rápidas',
-      winLink: 'Windows 11 x64 — BVC Pro (v1.6.0)',
+      winLink: 'Windows 11 x64 — BVC Pro (v1.6.1)',
       andLink: 'Android APK (Próximamente)',
       navigation: 'Navegación',
       supportTitle: 'Apoyar el proyecto',
@@ -619,14 +619,14 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       downloadCta: 'Download',
     },
     hero: {
-      pill: 'BVC Pro v1.6.0 Windows 11 · 72h Free Trial · CUDA + Vulkan',
+      pill: 'BVC Pro v1.6.1 Windows 11 · 72h Free Trial · CUDA + Vulkan',
       titleStart: 'Control your gaming PC by voice. ',
       titleHighlight: '100% offline',
       titleEnd: ', instant, and silent.',
       subtitle:
         'BarquinVozControl Pro (BVC Pro) is the private voice control assistant created by Barquin. Automatic GPU acceleration on NVIDIA (CUDA) and AMD/Intel (Vulkan), 553 verified command forms (ES + EN), customizable wake word (e.g. "Jarvis"), and a full 72-hour free trial (then €2.99/month).',
       winBtn: 'Download BVC Pro (Windows 11)',
-      winSub: 'v1.6.0 Pro · 72h Free Trial · 129.8 MB',
+      winSub: 'v1.6.1 Pro · 72h Free Trial · 129.8 MB',
       andBtn: 'Android APK · Coming Soon',
       andSub: 'Arriving soon · Still being polished',
       badges: [
@@ -639,7 +639,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       ],
     },
     simulator: {
-      windowTitle: 'BarquinVozControl Pro v1.6.0',
+      windowTitle: 'BarquinVozControl Pro v1.6.1',
       statusListening: (wakeWord) => `Listening for "${wakeWord}"`,
       statusProcessing: 'Transcribing on GPU CUDA…',
       statusExecuted: 'Command executed',
@@ -666,7 +666,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       genericDetail: 'Processed 100% offline · No audio left your PC',
     },
     features: {
-      eyebrow: 'REAL WINDOWS 11 CAPABILITIES (v1.6.0 PRO)',
+      eyebrow: 'REAL WINDOWS 11 CAPABILITIES (v1.6.1 PRO)',
       title: 'Built for gaming, streaming, and productivity hands-free',
       subtitle:
         'Every feature is engineered for sub-second latency, complete local privacy, and natural everyday speech.',
@@ -916,9 +916,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
           desc: '0 s language switching with cross-language command lock, improved game focus return, and BVC Pro launch with 72-hour free trial.',
         },
         {
-          version: 'v1.6.0',
+          version: 'v1.6.1',
           title: 'Automatic NVIDIA CUDA + AMD/Intel Vulkan GPU & 553 Commands',
-          desc: 'Automatic whisper.cpp Vulkan acceleration for AMD RDNA2+ & Intel Arc GPUs (~0.3 s), on-demand CUDA (< 0.25 s), and an expanded catalog with 39 groups & 553 verified command forms (409 ES + 144 EN).',
+          desc: 'Automatic whisper.cpp Vulkan acceleration for AMD RDNA2+ & Intel Arc GPUs (~0.3 s), on-demand CUDA (< 0.25 s), expanded catalog with 39 groups & 553 verified command forms (409 ES + 144 EN), and v1.6.1 stability fixes.',
           current: true,
         },
       ],
@@ -998,7 +998,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       tagline: '100% offline voice control assistant for Windows 11 and Android.',
       copyright: '© 2026 BarquinVozControl (BVC) · Created by Barquin',
       quickDownloads: 'Quick Downloads',
-      winLink: 'Windows 11 x64 — BVC Pro (v1.6.0)',
+      winLink: 'Windows 11 x64 — BVC Pro (v1.6.1)',
       andLink: 'Android APK (Coming soon)',
       navigation: 'Navigation',
       supportTitle: 'Support the project',

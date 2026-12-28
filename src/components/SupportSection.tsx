@@ -34,6 +34,7 @@ export const SupportSection: React.FC<SupportSectionProps> = ({ lang, t }) => {
     <section id="apoyar" className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl border border-[#2563EB]/45 bg-gradient-to-br from-[#1E293B]/95 via-[#13223A]/90 to-[#0F172A] p-8 shadow-2xl shadow-[#2563EB]/15 sm:p-12">
+          {/* Ambient Glow */}
           <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#2563EB]/25 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#22C55E]/15 blur-3xl" />
 
@@ -55,6 +56,7 @@ export const SupportSection: React.FC<SupportSectionProps> = ({ lang, t }) => {
                 : '100% independent software built by Barquin, with zero ads and zero telemetry. Download BVC Pro v1.6.0, test every feature free for 3 days, and use our launch code to pay just €1.49 for your first month.'}
             </p>
 
+            {/* Philosophy Pills */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
               {t.support.philosophyPills.map((pill) => (
                 <span
@@ -67,6 +69,7 @@ export const SupportSection: React.FC<SupportSectionProps> = ({ lang, t }) => {
               ))}
             </div>
 
+            {/* Founder Code Box */}
             {FOUNDER_PROMO.active && (
               <div className="mx-auto mt-7 flex max-w-md flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#22C55E]/40 bg-[#0B1222]/90 px-4 py-3 text-left">
                 <div>
@@ -101,6 +104,7 @@ export const SupportSection: React.FC<SupportSectionProps> = ({ lang, t }) => {
               </div>
             )}
 
+            {/* Action Buttons */}
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href="#descargar-windows"

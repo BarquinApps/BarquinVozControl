@@ -67,6 +67,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/40 to-transparent" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header */}
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#38BDF8]">
@@ -86,7 +87,9 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
           </span>
         </div>
 
+        {/* Two Main Download Cards */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* WINDOWS 11 CARD */}
           <div
             id="descargar-windows"
             className="glass-card relative flex flex-col justify-between overflow-hidden rounded-3xl border-[#2563EB]/40 p-6 shadow-xl shadow-black/30 sm:p-8"
@@ -111,6 +114,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 {t.downloads.winCard.desc}
               </p>
 
+              {/* Metadata Grid */}
               <div className="mt-5 grid grid-cols-3 gap-2.5 rounded-xl border border-[#334155] bg-[#0F172A]/80 p-3.5 font-mono text-xs">
                 <div>
                   <span className="block text-[10px] uppercase text-slate-400">
@@ -146,6 +150,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 </span>
               </p>
 
+              {/* Founder Promo Callout */}
               {FOUNDER_PROMO.active && (
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#22C55E]/35 bg-[#22C55E]/10 px-3.5 py-2.5 text-xs">
                   <div className="flex items-center gap-2 text-slate-200">
@@ -184,6 +189,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 </div>
               )}
 
+              {/* Primary + Secondary Action Buttons */}
               <div className="mt-5 space-y-3">
                 <a
                   href={getDownloadUrl(winRelease)}
@@ -223,6 +229,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 </button>
               </div>
 
+              {/* SHA-256 + VirusTotal Trust Box */}
               <div className="mt-4 rounded-xl border border-[#334155]/90 bg-[#0B1222]/90 p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-slate-300">
@@ -267,6 +274,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 </p>
               </div>
 
+              {/* 3-Step Visual Guide */}
               <div className="mt-6">
                 <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
                   {t.downloads.winCard.stepsTitle}
@@ -290,6 +298,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
               </div>
             </div>
 
+            {/* Enhanced SmartScreen Transparency Callout */}
             <div className="mt-5 rounded-xl border border-amber-500/35 bg-amber-500/10 p-4">
               <div className="flex items-start gap-2.5">
                 <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
@@ -318,6 +327,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
             </div>
           </div>
 
+          {/* ANDROID APK CARD */}
           <div
             id="descargar-android"
             className={`glass-card relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 shadow-xl shadow-black/30 sm:p-8 ${
@@ -355,6 +365,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 {t.downloads.andCard.desc}
               </p>
 
+              {/* Metadata Grid */}
               <div className="mt-5 grid grid-cols-3 gap-2.5 rounded-xl border border-[#334155] bg-[#0F172A]/80 p-3.5 font-mono text-xs">
                 <div>
                   <span className="block text-[10px] uppercase text-slate-400">
@@ -390,6 +401,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 </span>
               </p>
 
+              {/* Primary Download Button (or Disabled Coming Soon State) */}
               <div className="mt-6 space-y-3">
                 {andRelease.available ? (
                   <a
@@ -445,6 +457,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 )}
               </div>
 
+              {/* Android Highlights */}
               <ul className="mt-4 space-y-1.5 rounded-xl border border-[#334155]/70 bg-[#0F172A]/60 p-3.5">
                 {t.downloads.andCard.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-2 text-xs text-slate-300">
@@ -454,6 +467,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 ))}
               </ul>
 
+              {/* SHA-256 Box (only shown when download is live) */}
               {andRelease.available && (
                 <div className="mt-4 rounded-xl border border-[#334155]/90 bg-[#0B1222]/90 p-3">
                   <div className="flex items-center justify-between gap-2">
@@ -488,6 +502,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
                 </div>
               )}
 
+              {/* 3-Step Visual Guide */}
               <div className="mt-6">
                 <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
                   {t.downloads.andCard.stepsTitle}
@@ -514,6 +529,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
         </div>
       </div>
 
+      {/* Multi-Browser Extension Guide Modal */}
       {extModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
@@ -545,6 +561,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
               </button>
             </div>
 
+            {/* Browser Tabs */}
             <div className="mt-5 flex flex-wrap gap-2">
               {t.downloads.extModal.browsers.map((b) => (
                 <button
@@ -562,6 +579,7 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({ lang, t }) => {
               ))}
             </div>
 
+            {/* Selected Browser Instructions */}
             <div className="mt-5 rounded-xl border border-[#334155] bg-[#0F172A]/85 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#334155]/70 pb-3 font-mono text-xs">
                 <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">

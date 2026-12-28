@@ -29,6 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, t }) => {
     <footer className="border-t border-[#334155]/80 bg-[#080E1B] py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+          {/* Brand */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-2.5">
               <BvcLogo className="h-9 w-9" />
@@ -62,6 +63,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, t }) => {
             <p className="mt-4 font-mono text-xs text-slate-500">{t.footer.copyright}</p>
           </div>
 
+          {/* Quick Downloads */}
           <div>
             <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
               {t.footer.quickDownloads}
@@ -110,6 +112,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, t }) => {
             </ul>
           </div>
 
+          {/* Navigation & Discreet Support */}
           <div>
             <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
               {t.footer.navigation}

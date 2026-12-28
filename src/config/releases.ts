@@ -29,15 +29,24 @@ export interface ReleaseAsset {
   };
 }
 
+/**
+ * Cambia DOWNLOAD_SOURCE a 'remote' cuando subas los instaladores a
+ * GitHub Releases o Cloudflare R2 (ver README_DESPLIEGUE.md).
+ * En 'local', se sirven directamente desde public/downloads/.
+ */
 export const DOWNLOAD_SOURCE: DownloadSourceMode = 'remote';
 
 export const SITE_URL = 'https://barquinapps.github.io/BarquinVozControl/';
 export const GITHUB_RELEASES_URL =
-  'https://github.com/BarquinApps/BarquinVozControl/releases/tag/v1.6.0';
+  'https://github.com/BarquinApps/BarquinVozControl/releases/tag/v1.6.1';
 export const STRIPE_PAYMENT_LINK_URL =
   'https://buy.stripe.com/cNieVe3ccgq00EUcPV4ZG01';
 export const PAYPAL_URL = 'https://paypal.me/Barquinvozcontrol';
 
+/**
+ * Oferta de lanzamiento activa en Stripe Live (cupón FUNDADOR50).
+ * Cambia active a false cuando se agoten los 100 usos o termine la campaña.
+ */
 export const FOUNDER_PROMO = {
   active: true,
   code: 'FUNDADOR50',
@@ -46,9 +55,17 @@ export const FOUNDER_PROMO = {
   priceRegular: '2,99 €/mes',
 };
 
+/**
+ * Enlaces centralizados de comunidad, vídeo demo y redes sociales.
+ * Pega cada URL real cuando la tengas creada; si está vacía (''),
+ * la web oculta/adapta el botón automáticamente para evitar enlaces rotos.
+ */
 export const COMMUNITY_LINKS = {
+  /** Invitación permanente a tu servidor de Discord (ej. 'https://discord.gg/tu-codigo') */
   discord: '',
+  /** URL de vídeo demo en YouTube (ej. 'https://www.youtube.com/watch?v=...') */
   demoVideoUrl: '',
+  /** Perfiles oficiales de redes sociales */
   tiktok: '',
   youtube: '',
   instagram: '',
@@ -60,25 +77,25 @@ export const RELEASES: Record<'windows' | 'android', ReleaseAsset> = {
     available: true,
     name: 'BarquinVozControl Pro para Windows 11',
     platform: 'Windows 11 (x64)',
-    version: 'v1.6.0 Pro',
+    version: 'v1.6.1 Pro',
     packageNote: {
       es: 'Paquete ZIP portable con 72 horas de prueba gratuita completa (después 2,99 €/mes)',
       en: 'Portable ZIP package with a full 72-hour free trial (then €2.99/month)',
     },
-    fileName: 'BarquinVozControlPro-v1.6.0-Windows-x64.zip',
+    fileName: 'BarquinVozControlPro-v1.6.1-Windows-x64.zip',
     size: {
       es: '129,8 MB',
       en: '129.8 MB',
     },
-    sizeBytes: 136089792,
+    sizeBytes: 136095190,
     releaseDate: {
       es: '28 Dic 2026',
       en: 'Dec 28, 2026',
     },
-    sha256: '95F6C4B6C5D1478AA789C6D0F82B67FCD6FEA4E784DF31F9D41D18C557FD7D73',
-    localUrl: './downloads/BarquinVozControlPro-v1.6.0-Windows-x64.zip',
+    sha256: 'EA57D507591330757E391EF137A719CA6277F3589542BA0A1DFCCF37DBEE9C44',
+    localUrl: './downloads/BarquinVozControlPro-v1.6.1-Windows-x64.zip',
     remoteUrl:
-      'https://github.com/BarquinApps/BarquinVozControl/releases/download/v1.6.0/BarquinVozControlPro-v1.6.0-Windows-x64.zip',
+      'https://github.com/BarquinApps/BarquinVozControl/releases/download/v1.6.1/BarquinVozControlPro-v1.6.1-Windows-x64.zip',
     requirements: {
       es: 'Windows 11 64-bit · GPU NVIDIA CUDA / AMD RDNA2+ / Intel Arc Vulkan opcional (respaldo automático CPU)',
       en: 'Windows 11 64-bit · Optional NVIDIA CUDA / AMD RDNA2+ / Intel Arc Vulkan GPU (automatic CPU fallback)',

@@ -59,14 +59,17 @@ export const App: React.FC = () => {
       <Navbar lang={lang} onToggleLang={setLang} t={t} />
 
       <main>
+        {/* HERO SECTION */}
         <section
           id="inicio"
           className="bg-grid-tech relative overflow-hidden pb-20 pt-24 sm:pb-24 sm:pt-28 lg:pt-32"
         >
+          {/* Ambient Tech Radial Glows */}
           <div className="pointer-events-none absolute left-1/4 top-10 h-96 w-96 -translate-x-1/2 rounded-full bg-[#2563EB]/20 blur-[120px]" />
           <div className="pointer-events-none absolute right-0 top-24 h-80 w-80 rounded-full bg-[#38BDF8]/15 blur-[120px]" />
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            {/* Founder Launch Offer Ribbon */}
             {FOUNDER_PROMO.active && (
               <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#22C55E]/35 bg-gradient-to-r from-[#22C55E]/15 via-[#1E293B]/90 to-[#2563EB]/15 px-4 py-2.5 text-xs shadow-lg shadow-black/20 sm:px-5">
                 <div className="flex flex-wrap items-center gap-2 text-slate-200">
@@ -123,6 +126,7 @@ export const App: React.FC = () => {
             )}
 
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+              {/* Left Column: Copy + CTAs + Badges */}
               <div className="lg:col-span-6">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#334155] bg-[#1E293B]/85 px-3.5 py-1.5 font-mono text-xs font-medium text-slate-200 shadow-sm">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-[#22C55E]" />
@@ -141,6 +145,7 @@ export const App: React.FC = () => {
                   {t.hero.subtitle}
                 </p>
 
+                {/* Primary Conversion Buttons (100% focused on Windows 11 Pro) */}
                 <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
                   <a
                     href="#descargar-windows"
@@ -215,6 +220,7 @@ export const App: React.FC = () => {
                   )}
                 </div>
 
+                {/* Quick Trust Badges */}
                 <div className="mt-7 flex flex-wrap gap-2">
                   {t.hero.badges.map((badge) => (
                     <span
@@ -228,6 +234,7 @@ export const App: React.FC = () => {
                 </div>
               </div>
 
+              {/* Right Column: Interactive BVC Live Simulator */}
               <div className="lg:col-span-6">
                 <HeroSimulator
                   lang={lang}
