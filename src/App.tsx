@@ -7,11 +7,11 @@ import {
   PlayCircle,
   ShieldCheck,
   Sparkles,
-  Terminal,
 } from 'lucide-react';
 import { COMMUNITY_LINKS, FOUNDER_PROMO } from './config/releases';
 import { CommandExplorer } from './components/CommandExplorer';
 import { ComparisonSection } from './components/ComparisonSection';
+import { DemoVideoSection } from './components/DemoVideoSection';
 import { DownloadCenter } from './components/DownloadCenter';
 import { FaqSection } from './components/FaqSection';
 import { FeaturesBento } from './components/FeaturesBento';
@@ -197,18 +197,18 @@ export const App: React.FC = () => {
                     </a>
                   ) : (
                     <a
-                      href="#comandos"
+                      href="#demo-real"
                       className="group flex items-center justify-center gap-3 rounded-xl border border-[#334155] bg-[#1E293B]/90 px-6 py-3.5 text-left text-white transition-all hover:border-[#38BDF8]/70 hover:bg-[#1E293B] active:scale-[0.99]"
                     >
-                      <Terminal className="h-5 w-5 shrink-0 text-[#38BDF8]" />
+                      <PlayCircle className="h-5 w-5 shrink-0 text-[#38BDF8]" />
                       <div>
                         <span className="block text-sm font-bold leading-tight">
-                          {lang === 'es' ? 'Explorar 553 comandos' : 'Explore 553 commands'}
+                          {lang === 'es' ? 'Ver vídeo demo real (1:15)' : 'Watch real demo (1:15)'}
                         </span>
                         <span className="block font-mono text-[11px] text-slate-400">
                           {lang === 'es'
-                            ? 'Discord · Volumen · Spotify · Clips'
-                            : 'Discord · Mixer · Spotify · Clips'}
+                            ? 'Voz real en Windows 11 sin cortes'
+                            : 'Uncut real voice on Windows 11'}
                         </span>
                       </div>
                     </a>
@@ -241,6 +241,7 @@ export const App: React.FC = () => {
           </div>
         </section>
 
+        <DemoVideoSection lang={lang} />
         <FeaturesBento t={t} wakeWord={activeWakeWord} />
         <ComparisonSection lang={lang} />
         <CommandExplorer
